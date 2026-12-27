@@ -11,3 +11,9 @@
 - Cenário agora de cabine com folha dourada (mais cor que o submarino cinza).
 - Render com desfoque de movimento (mb=3, mbmax=6), a pedido do Rodgger ("pode demorar").
 - Bug conhecido: `chunk2.sh` não aceita total fracionado (usar `chunk3.sh`).
+
+## Apollo 13 -> próximo vídeo (revisão dos quadros)
+- Melhorou: painel + 3 personagens quase sempre juntos, cabine colorida, bonecos reagindo.
+- Ainda falha: título do gancho se sobrepõe ao painel nos primeiros quadros; legenda cobre o painel em alguns planos; selo "FUNCIONOU!" colide com o texto "CO2" do painel; painel cortado em dois closes.
+- **Regras novas:** título/selos num bloco só, fora da área do painel (ou painel desce quando há título); legenda sempre abaixo do painel (y >= 62%); closes de painel com margem de 8% nas bordas; conferir uma folha de quadros (a cada ~4 s) antes de enviar o render completo.
+- Render em mb=3/mbmax=6: ~11-12 s/quadro, 3 blocos em paralelo, ~3 h para 51 s.
