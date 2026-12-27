@@ -1,0 +1,126 @@
+{
+ "vozes": {
+  "narrador": [
+   "pm_alex",
+   1.14
+  ],
+  "arkhipov": [
+   "pm_santa",
+   1.02
+  ],
+  "capitao": [
+   "pm_alex",
+   1.25
+  ]
+ },
+ "linhas": [
+  {
+   "id": "l1",
+   "voz": "narrador",
+   "texto": "Dois oficiais querem lançar uma arma nuclear, e um homem diz não!",
+   "pausa": 0.12
+  },
+  {
+   "id": "l2",
+   "voz": "capitao",
+   "texto": "Vamos afundar todos eles!",
+   "pausa": 0.1
+  },
+  {
+   "id": "l2",
+   "voz": "arkhipov",
+   "texto": "Não.",
+   "pausa": 0.22
+  },
+  {
+   "id": "l3",
+   "voz": "narrador",
+   "texto": "Outubro de 1962. Um submarino soviético se esconde perto de Cuba.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l4",
+   "voz": "narrador",
+   "texto": "Lá em cima, onze destróieres americanos e um porta-aviões.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l5",
+   "voz": "narrador",
+   "texto": "Eles jogam cargas de aviso: suba agora!",
+   "pausa": 0.16
+  },
+  {
+   "id": "l6",
+   "voz": "narrador",
+   "texto": "Só que, lá embaixo, ninguém sabe que é só um aviso.",
+   "pausa": 0.16
+  },
+  {
+   "id": "l7",
+   "voz": "narrador",
+   "texto": "O ar-condicionado quebrou. O calor passa dos quarenta graus, e marinheiros desmaiam.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l8",
+   "voz": "narrador",
+   "texto": "E Moscou não responde há dias.",
+   "pausa": 0.16
+  },
+  {
+   "id": "l9",
+   "voz": "narrador",
+   "texto": "O capitão explode:",
+   "pausa": 0.06
+  },
+  {
+   "id": "l9",
+   "voz": "capitao",
+   "texto": "A guerra já começou!",
+   "pausa": 0.16
+  },
+  {
+   "id": "l10",
+   "voz": "narrador",
+   "texto": "E o torpedo dele é nuclear. Para disparar, três oficiais precisam concordar.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l11",
+   "voz": "narrador",
+   "texto": "O primeiro diz sim. O segundo diz sim.",
+   "pausa": 0.2
+  },
+  {
+   "id": "l12",
+   "voz": "narrador",
+   "texto": "Falta Arkhipov:",
+   "pausa": 0.08
+  },
+  {
+   "id": "l12",
+   "voz": "arkhipov",
+   "texto": "É só um aviso. Vamos subir.",
+   "pausa": 0.2
+  },
+  {
+   "id": "l13",
+   "voz": "narrador",
+   "texto": "O submarino sobe, bem no meio dos navios americanos.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l14",
+   "voz": "narrador",
+   "texto": "E eles só descobrem décadas depois o que havia ali dentro.",
+   "pausa": 0.16
+  },
+  {
+   "id": "l15",
+   "voz": "narrador",
+   "texto": "O mundo escapou por pouco, naquele dia em que",
+   "pausa": 0.08
+  }
+ ]
+}

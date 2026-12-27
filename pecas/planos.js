@@ -6,7 +6,7 @@
 //     cam: [[t, x, y, z, ax, ay, az, fov], …]   chaves da câmera (posição, alvo, lente); no mínimo 2 e nunca paradas
 //     segue: t => x,              opcional: a câmera e o alvo andam junto com um veículo no eixo X
 //     foco: [x, y, z] | t => [x, y, z],   quem fica nítido
-//     tremor: .003 a .03,         câmera na mão (forte em tiro, correria e veículo)
+//     tremor: .003 a .03 ou t => valor,  câmera na mão (forte em tiro, correria e veículo)
 //     sombra: [x, z, metade] | t => [x, z, metade],   centro e tamanho da área com sombra (20 é um bom começo)
 //     luz: () => …,               opcional: troca de lugar ou de luz (chame ctx.setState só quando mudar)
 //     mostra: [objetos],          só estes ficam visíveis (THREE.Object3D, peça com .group ou boneco)
@@ -22,7 +22,7 @@ export function filme(ctx, planos, { dur }) {
   const treme = (t, C, k) => { const n = (a, f) => Math.sin(t * f + a) * .6 + Math.sin(t * f * 1.7 + a * 3) * .4; return [C[0], C[1] + n(1, 31) * k, C[2] + n(2, 27) * k, C[3], C[4] + n(3, 29) * k * 1.4, C[5] + n(4, 23) * k * 1.4, C[6]]; };
   return { dur, camAt, noDof: [], mbMin: () => 3, cuts: P.slice(1).map(p => ({ t: p.t0, why: p.porque })),
     update(ts, tc) {
-      const p = plano(tc), t = Math.max(p.t0, Math.min(p.t1 - 1e-4, ts)), C = treme(t, camAt(t), p.tremor ?? .004); place(ctx, C); if (p.luz) p.luz();
+      const p = plano(tc), t = Math.max(p.t0, Math.min(p.t1 - 1e-4, ts)), C = treme(t, camAt(t), typeof p.tremor === 'function' ? p.tremor(tc) : p.tremor ?? .004); place(ctx, C); if (p.luz) p.luz();
       const s = typeof p.sombra === 'function' ? p.sombra(tc) : p.sombra || [C[3], C[5], 20]; ctx.setShadow({ cx: s[0], cz: s[1], half: s[2] ?? 20 });
       const on = new Set((p.mostra || []).map(obj)); for (const o of todos) o.visible = on.has(o);
       p.anda(t, tc, C); focus(ctx, p.FT, tc, camAt(tc));

@@ -1,0 +1,124 @@
+{
+ "vozes": {
+  "narrador": [
+   "pm_alex",
+   1.14
+  ],
+  "lovell": [
+   "pm_santa",
+   1.06
+  ],
+  "swigert": [
+   "pm_alex",
+   1.28
+  ],
+  "chefe": [
+   "pm_santa",
+   1.12
+  ]
+ },
+ "linhas": [
+  {
+   "id": "l1",
+   "voz": "narrador",
+   "texto": "Três astronautas estão sufocando no espaço, e a única saída é fita adesiva!",
+   "pausa": 0.12
+  },
+  {
+   "id": "l2",
+   "voz": "swigert",
+   "texto": "Isso nunca vai funcionar!",
+   "pausa": 0.2
+  },
+  {
+   "id": "l3",
+   "voz": "narrador",
+   "texto": "Abril de 1970. A Apollo 13 está a trezentos mil quilômetros da Terra.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l4",
+   "voz": "narrador",
+   "texto": "De repente, um tanque de oxigênio explode!",
+   "pausa": 0.16
+  },
+  {
+   "id": "l5",
+   "voz": "lovell",
+   "texto": "Houston, tivemos um problema!",
+   "pausa": 0.18
+  },
+  {
+   "id": "l6",
+   "voz": "narrador",
+   "texto": "Os três fogem para o módulo lunar, feito para dois homens por dois dias.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l7",
+   "voz": "narrador",
+   "texto": "Só que três pessoas soltam gás carbônico demais, e o ponteiro sobe.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l8",
+   "voz": "narrador",
+   "texto": "O filtro de lá é redondo. Os que sobram na outra nave são quadrados!",
+   "pausa": 0.16
+  },
+  {
+   "id": "l9",
+   "voz": "narrador",
+   "texto": "Em Houston, o chefe manda:",
+   "pausa": 0.06
+  },
+  {
+   "id": "l9",
+   "voz": "chefe",
+   "texto": "Façam o quadrado caber no redondo!",
+   "pausa": 0.16
+  },
+  {
+   "id": "l10",
+   "voz": "narrador",
+   "texto": "Só vale usar o que existe na nave: saco plástico, papelão, mangueira e fita.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l11",
+   "voz": "narrador",
+   "texto": "A receita sobe pelo rádio, passo a passo.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l12",
+   "voz": "narrador",
+   "texto": "Eles colam, torcem o nariz, e ligam.",
+   "pausa": 0.3
+  },
+  {
+   "id": "l12",
+   "voz": "narrador",
+   "texto": "O ponteiro despenca!",
+   "pausa": 0.2
+  },
+  {
+   "id": "l13",
+   "voz": "narrador",
+   "texto": "Dias depois, a cápsula mergulha na atmosfera, e o rádio fica mudo.",
+   "pausa": 0.2
+  },
+  {
+   "id": "l14",
+   "voz": "narrador",
+   "texto": "Até que três paraquedas se abrem.",
+   "pausa": 0.16
+  },
+  {
+   "id": "l15",
+   "voz": "narrador",
+   "texto": "Quando rirem da sua gambiarra, lembre do dia em que",
+   "pausa": 0.08
+  }
+ ]
+}
