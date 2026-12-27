@@ -26,11 +26,11 @@ exec "$CH" --no-sandbox --disable-dev-shm-usage "$@"
 EOS
 chmod +x /tmp/chrome-ns.sh
 sed -i "s/: \[\];\$/: ['--use-angle=vulkan','--enable-unsafe-swiftshader'];/" tools/render.mjs
-# Voz offline (sem ElevenLabs): Piper via pip + vozes do GitHub
-pip install -q piper-tts soundfile numpy 2>&1 | tail -1 || true
+# Voz offline (sem ElevenLabs): Kokoro (pt-BR) via pip + modelo dos releases do GitHub (huggingface é bloqueado)
+pip install -q kokoro-onnx soundfile numpy 2>&1 | tail -1 || true
 mkdir -p voices && cd voices
-for v in vits-piper-pt_BR-faber-medium vits-piper-en_US-ryan-high; do
-  [ -d $v ] || { curl -sL -o v.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/$v.tar.bz2 && tar xjf v.tar.bz2 && rm v.tar.bz2; }
-done
+R=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+[ -f kokoro-v1.0.onnx ] || curl -sL -o kokoro-v1.0.onnx $R/kokoro-v1.0.onnx
+[ -f voices-v1.0.bin ] || curl -sL -o voices-v1.0.bin $R/voices-v1.0.bin
 cd "$WS"; cp "$HERE/gerar_voz.py" tools/gerar_voz.py
 echo "OK. Use: export CHROME_PATH=/tmp/chrome-ns.sh; cd $WS"
