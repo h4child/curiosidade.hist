@@ -1,5 +1,31 @@
 # Lições dos vídeos (ciclo: analisar, aplicar no próximo)
 
+## REGRA PRINCIPAL (Rodgger, 27/12/2026): o formato "painel na sala" foi rejeitado
+Rodgger comparou os quatro primeiros vídeos (Petrov, Arkhipov, Apollo 13, Mincemeat) com os exemplos do Instagram e disse: "Está apenas um cenário, está muito longe de algo parecido". As regras abaixo **valem sobre as lições antigas** deste arquivo quando houver conflito.
+
+**Proibido**
+- Painel, quadro, lousa ou tela na parede contando a história.
+- Bonecos em fila, parados, de frente para a câmera.
+- O vídeo inteiro em um só cenário.
+
+**Obrigatório**
+- A história acontece no mundo: se o texto fala de tiros, a metralhadora atira; se fala de pássaros, eles correm em cena.
+- A ação absurda já está acontecendo no quadro 1.
+- Lugar ou ângulo novo a cada 1,5 a 3 s, com pelo menos 4 lugares diferentes por vídeo.
+- Câmera sempre em movimento, com primeiro plano, meio e fundo.
+- O objeto principal da história (veículo, arma, animal, máquina) é modelado em 3D e aparece grande. Se o catálogo não tem, construir.
+- Explicação técnica com corte, raio X ou o próprio objeto se abrindo, nunca com texto em painel.
+- Uma piada visual que atravessa planos (no piloto, a ema rouba o chapéu do major e passa a usá-lo).
+- Fala entre aspas com voz diferente do narrador e boca sincronizada.
+- Medida de controle: a diferença média entre quadros dos exemplos tem mediana de 6,6 a 10,8; os vídeos antigos ficaram em 3,4 a 7,8, com 21% a 46% de quadros quase parados (exemplos: 3% a 14%).
+
+**Processo**
+- Antes de renderizar um vídeo inteiro, enviar um piloto de 8 a 12 s e esperar a aprovação do Rodgger.
+- Referência de cena no formato novo: `episodios/emus-1932/piloto/`.
+
+---
+As lições abaixo são do formato antigo. As de legenda, bordas e render continuam úteis; as de painel e enquadramento fixo foram substituídas.
+
 ## Petrov 1983 -> Arkhipov 1962
 - Painel largo cortava texto e deixava os personagens fora do quadro. **Regra:** painel estreito, em cima dos personagens, tudo cabendo em um quadro vertical.
 - Legenda e título dentro das faixas que o Instagram cobre. **Regra:** nada acima de 14% nem abaixo de 65% da altura.
