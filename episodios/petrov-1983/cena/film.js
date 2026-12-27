@@ -1,154 +1,81 @@
-// film.js: "Petrov 1983" (Curiosidade.hist). 26 Sept 1983, bunker Serpukhov-15. Datacentre hall from the library as the control room, wall screen as the story device.
-// Rules: STICKVIRAL_UPDATE_v2.1_RULES.md (hook in frame 1, one continuous camera, lip-sync on quoted lines, loop). Timeline: voice Kokoro pm_alex, word times estimated per line.
+// film.js: "O homem que duvidou" (URSS, 26 de setembro de 1983). 24 planos em 7 lugares, sem painel.
 import * as THREE from 'three';
 import * as L from './core/layout.js';
-import { spline, place, seg, ss, focusTrack, focus } from './core/cam.js';
+import { seg, ss } from './core/cam.js';
 import * as R6 from './cast/figure.js';
 import * as A from './cast/acting.js';
-import { exOf } from './cast/costumes.js';
-import { CAST_MILITARY as CM } from './cast/costumes_military.js';
-import { makeHud } from './hud.js';
-
-const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const ORG = [6000, 0, 9000], W3 = (x, y, z) => [ORG[0] + x, y, ORG[2] + z];
-const TL = L.TL_, TE = L.TLE;
-const word = (n, w, k = 0) => { let c = 0; for (let i = L.LINE(n); i < L.WORDS.length && L.WORDS[i].line === 'l' + n; i++) if (L.WORDS[i].w.toLowerCase().replace(/[^a-zà-ú]/g, '') === w && c++ === k) return L.T(i); return TL(n); };
+import * as M from './kit/mat.js';
+import { PETROV, COLEGA, OPERADOR, SOLDADO, GENERAL } from './cast/sovieticos.js';
+import { CAST } from './cast/costumes.js';
+import { filme } from './props/planos.js';
+import * as K from './props/guerrafria.js';
+const V = (x, y, z) => new THREE.Vector3(x, y, z), T = L.T, h = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); }, N = Math.PI / 2, END = L.DUR, bump = R6.bump, W = i => T(i) - .05;
 
 export async function build(ctx) {
-  const DCm = await import('./sets/datacenter.js');
-  const D = await DCm.build(ctx, { title: 'SERPUKHOV-15', subtitle: 'OKO', origin: [6000, 0, 2000], beamAt: null, waveAt: null }); D.group.visible = false;   // only its light state and sky light are used
-  ctx.setState('datacenter', true, true); ctx.setShadowCenter(ORG[0], ORG[2] - 13);
-  const room = await (await import('./sets/bunker.js')).build(ctx, ORG);
-  // ── wall screen with a canvas texture, desk, phone, siren ──
-  const SW = 1024, SH = 640, cv = document.createElement('canvas'); cv.width = SW; cv.height = SH; const g = cv.getContext('2d');
-  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.625), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); scr.position.set(...W3(0, 2.05, -19.78)); ctx.scene.add(scr);
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(4.4, 2.82, .12), new THREE.MeshStandardMaterial({ color: '#15181c', roughness: .5, metalness: .6 })); frame.position.set(...W3(0, 2.05, -19.86)); ctx.scene.add(frame);
-  const mat = (c, r = .6, m = 0, e) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...(e ? { emissive: e, emissiveIntensity: 1.4 } : {}) });
-  const box = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(...W3(x, y, z)); o.castShadow = o.receiveShadow = true; ctx.scene.add(o); return o; };
-  box(10.4, .78, .8, mat('#5b6068', .5, .3), 0, .39, -19.3); box(10.5, .05, .9, mat('#2a2d33', .4, .2), 0, .8, -19.3);
-  for (let i = 0; i < 16; i++) box(.18, .02, .1, mat('#101214', .5), -4.5 + i * .55, .83, -19.0);
-  const phone = new THREE.Group(); { const b = new THREE.Mesh(new THREE.BoxGeometry(.24, .09, .17), mat('#c0201a', .35)); b.position.y = .045; const h = new THREE.Mesh(new THREE.BoxGeometry(.2, .035, .045), mat('#a01812', .35)); h.position.y = .105; phone.add(b, h); phone.traverse(m => { m.castShadow = true; }); }
-  const PH = V(...W3(3.0, .825, -19.05)); phone.position.copy(PH); ctx.scene.add(phone);
-  const sirenMat = new THREE.MeshStandardMaterial({ color: '#400', emissive: '#ff1a10', emissiveIntensity: 0, roughness: .4 });
-  const sirens = [-4.2, 4.2].map(x => { const s = new THREE.Mesh(new THREE.SphereGeometry(.22, 20, 14), sirenMat); s.position.set(...W3(x, 3.2, -19.6)); ctx.scene.add(s); return s; });
-  const redL = new THREE.PointLight('#ff2a1a', 0, 14, 2); redL.position.set(...W3(0, 2.6, -16.5)); ctx.scene.add(redL);
-  // ── missile count: 1 at ~19.7 s (frame 4 shows the first one earlier), +1 every .55 s from line 6 ──
-  const hits = [TL(4) + .3, TL(6) + .05, TL(6) + .55, TL(6) + 1.1, TL(6) + 1.65].map(t => Math.round(t * 30) / 30);
-  const M = { count: t => t < hits[0] ? (t < 0 ? 0 : 1) : hits.filter(h => t >= h).length, hitAt: t => hits.some(h => t >= h && t < h + .12) };
-  M.count = t => hits.filter(h => t >= h).length || (t < TL(4) ? 1 : 0);   // from frame 1 the first one is already on screen (hook)
-  const hud = makeHud(ctx.W, ctx.H, M);
-  // ── screen content (pure function of t) ──
-  const rnd = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
-  const tF = TL(11), tClear = TL(12), tSun = TL(13), tEnd = TL(14);
-  function drawScreen(t) {
-    const red = t < tF, pulse = .5 + .5 * Math.sin(t * 9);
-    g.fillStyle = red ? `rgb(${40 + 45 * pulse},6,8)` : '#04140c'; g.fillRect(0, 0, SW, SH);
-    const font = (s, w = 800) => g.font = `${w} ${s}px CapFont, Montserrat, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
-    const T = (s, x, y, sz, c) => { font(sz); g.fillStyle = c; g.fillText(s, x, y); };
-    g.strokeStyle = red ? '#ff4636' : '#2fe08a'; g.lineWidth = 6; g.strokeRect(10, 10, SW - 20, SH - 20);
-    const n = M.count(t);
-    if (t >= tSun && t < tEnd) {   // diagram: the sun, high clouds, the satellite reads the glint as a missile
-      g.fillStyle = '#0a1f3a'; g.fillRect(14, 14, SW - 28, SH - 28);
-      const u = ss(seg(t, tSun, tSun + 1.5)), u2 = ss(seg(t, tSun + 1.6, tSun + 3));
-      g.fillStyle = '#ffd23a'; g.beginPath(); g.arc(160, 120, 62 + 4 * Math.sin(t * 5), 0, 7); g.fill();
-      g.strokeStyle = '#ffe9a0'; g.lineWidth = 8; g.beginPath(); g.moveTo(190, 160); g.lineTo(190 + (470 - 190) * u, 160 + (400 - 160) * u); g.stroke();
-      g.fillStyle = '#e8f1ff'; for (const [x, y, r] of [[470, 430, 56], [540, 420, 70], [620, 435, 54], [400, 440, 44]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
-      g.strokeStyle = '#ffe9a0'; g.beginPath(); g.moveTo(470, 400); g.lineTo(470 + (860 - 470) * u2, 400 - (400 - 130) * u2); g.stroke();
-      g.fillStyle = '#9fb0c8'; g.fillRect(840, 90, 70, 36); g.fillRect(815, 98, 20, 20); g.fillRect(915, 98, 20, 20);
-      T('NUVENS ALTAS', 540, 520, 40, '#ffffff'); T('SATÉLITE', 880, 70, 36, '#9fb0c8');
-      if (u2 > .9) T('MÍSSIL?!', 760, 220, 64, '#ff3b30');
-    } else if (t >= TL(9) && t < TL(10)) {   // ground radar sweep: nothing there
-      g.fillStyle = '#04140c'; g.fillRect(14, 14, SW - 28, SH - 28); g.strokeStyle = '#2fe08a'; g.lineWidth = 3;
-      for (const r of [80, 160, 240]) { g.beginPath(); g.arc(SW / 2, SH / 2, r, 0, 7); g.stroke(); }
-      const a = t * 3.4; g.beginPath(); g.moveTo(SW / 2, SH / 2); g.lineTo(SW / 2 + Math.cos(a) * 250, SH / 2 + Math.sin(a) * 250); g.stroke();
-      T('RADAR: NADA', SW / 2, 70, 52, '#2fe08a');
-    } else if (t >= tClear && t < tSun) {
-      T('RADAR: LIMPO', SW / 2, SH / 2, 78, '#2fe08a');
-    } else if (t >= tF && t < tClear) {
-      T('ALARME FALSO', SW / 2, SH / 2, 86, '#3ddc84');
-    } else if (t >= TL(8) && t < TL(9)) {   // 5 dots vs a swarm of hundreds
-      T('5', 250, 150, 110, '#ff3b30'); T('x', 500, 150, 70, '#fff'); T('CENTENAS', 760, 150, 70, '#ffd23a');
-      for (let i = 0; i < 5; i++) { g.fillStyle = '#ff3b30'; g.beginPath(); g.arc(120 + i * 60, 320, 14, 0, 7); g.fill(); }
-      const k = Math.floor(ss(seg(t, TL(8) + 1.2, TL(8) + 3.6)) * 160); g.fillStyle = '#ffd23a';
-      for (let i = 0; i < k; i++) { g.beginPath(); g.arc(520 + (i % 20) * 22 + rnd(i) * 6, 280 + Math.floor(i / 20) * 34 + rnd(i + 9) * 6, 8, 0, 7); g.fill(); }
-    } else if (t >= TL(5) && t < TL(6)) {
-      T('REGRA', SW / 2, 210, 120, '#fff'); T('AVISAR OS CHEFES', SW / 2, 380, 76, '#ffd23a');
-    } else if (t >= TL(7) && t < TL(8)) {
-      T('RETALIAR?', SW / 2, 230, 110, '#ffd23a'); const left = 16 - (t - TL(7)) * .8; T('0' + Math.floor(left / 60) + ':' + String(Math.floor(left % 60)).padStart(2, '0'), SW / 2, 420, 150, '#fff');
-    } else if (t >= TL(10) && t < tF) {
-      const left = Math.max(0, 16 - (t - 22.7) * (16 / 14)); T('0' + Math.floor(left / 60) + ':' + String(Math.floor(left % 60)).padStart(2, '0'), SW / 2, 330, 190, '#fff'); T('ORDEM DE REVIDAR', SW / 2, 150, 60, '#ff6b5a');
-    } else {   // map with the missile blips (alert)
-      g.strokeStyle = '#ff8a7a'; g.lineWidth = 3; g.strokeRect(120, 150, 780, 380); g.beginPath(); g.moveTo(120, 340); g.lineTo(900, 340); g.moveTo(510, 150); g.lineTo(510, 530); g.stroke();
-      T('MÍSSEIS', SW / 2, 80, 76, pulse > .5 ? '#fff' : '#ff6b5a');
-      for (let i = 0; i < Math.max(1, n); i++) { const h = hits[i] ?? 0, k = Math.min(1, Math.max(0, (t - h) / 6)); g.fillStyle = '#ff3b30'; g.beginPath(); g.arc(200 + i * 34 + 520 * k, 470 - i * 24 - 170 * k, 14 + 3 * pulse, 0, 7); g.fill(); g.strokeStyle = '#ff3b30'; g.beginPath(); g.moveTo(200 + i * 34, 470 - i * 24); g.lineTo(200 + i * 34 + 520 * k, 470 - i * 24 - 170 * k); g.stroke(); }
-    }
-    tex.needsUpdate = true;
-  }
-  // ── cast ──
-  const pet = R6.make(ctx, CM.officer_su), col = R6.make(ctx, CM.soldier_su);
-  const ex = (def, ks, seed) => R6.exprTrack(ks.map(([t, n, d]) => [t, typeof n === 'string' ? exOf(def, n, R6.EX) : n, d ?? .2]), seed);
-  const eP = ex(CM.officer_su, [[0, 'deadpan'], [TL(3), 'smug'], [TL(4) + .5, 'think'], [TL(6) + .2, 'worry', .15], [TL(8), 'think'], [TL(10), 'gulp'], [TL(11) - .3, 'effort'], [TL(11) + 1.4, 'smile'], [TL(12) + 1.5, 'proud']], 4);
-  const eC = ex(CM.soldier_su, [[0, 'yell'], [TL(3), 'worry'], [TL(6), 'scared'], [TL(9), 'scared'], [TL(10) + 1, 'worry'], [TL(11) + 1.5, 'surprise'], [TL(12) + 1.2, 'smile'], [TL(13), 'laugh']], 5);
-  const PP = V(...W3(3.3, 0, -18.3)), CP = V(...W3(-3.3, 0, -18.0)), yP = 1.9, yC = 1.24;
-  const talkP = t => (t > word(3, 'é') && t < TE(3)) || (t > word(11, 'alarme') && t < TE(11)), talkC = t => t > word(2, 'avisa') && t < TE(2);
-  const HAT = [.26, .24, -.4];
-  const hand = PH.clone().add(V(0, .12, .1));
-  // ── camera: one continuous spline with keys on line starts; ends where it began (loop) ──
-  const K0 = [1.4, 1.5, -14.6, 1.7, 1.4, -18.0, 44];
-  const camK = [[0, ...W3(1.4, 1.5, -14.6).slice(0, 3), ...W3(1.7, 1.4, -18.0), 44]];
-  const kk = (t, p, l, f) => [t, ...W3(...p), ...W3(...l), f];
-  const FD = L.DUR;
-  const cam = spline([
-    kk(0, [4.5, 1.55, -15.2], [3.3, 1.4, -18.1], 42),
-    kk(TL(2), [-4.4, 1.6, -15.0], [-3.3, 1.4, -18.0], 42),
-    kk(TL(3), [4.3, 1.55, -15.0], [3.3, 1.4, -18.1], 42),
-    kk(TL(4), [0, 2.0, -8.6], [0, 2.1, -19.7], 48),
-    kk(TL(5), [4.6, 1.8, -15.4], [3.2, 1.0, -18.7], 46),
-    kk(TL(6), [0, 2.1, -9.0], [0, 2.1, -19.7], 48),
-    kk(TL(7), [-2.6, 1.8, -11.5], [-2.6, 1.7, -18.3], 46),
-    kk(TL(8), [2.2, 1.9, -11.0], [3.0, 2.2, -18.5], 46),
-    kk(TL(9), [0, 2.0, -8.8], [0, 2.0, -19.7], 48),
-    kk(TL(10), [4.7, 1.4, -15.6], [3.2, 1.0, -18.5], 44),
-    kk(TL(11), [4.4, 1.55, -15.0], [3.3, 1.45, -18.3], 40),
-    kk(TL(12), [.2, 2.7, -7.2], [0, 1.5, -18.5], 50),
-    kk(TL(13), [0, 2.2, -9.2], [0, 2.1, -19.7], 48),
-    kk(TL(14), [4.5, 1.55, -15.2], [3.3, 1.4, -18.1], 42),
-    kk(FD, [4.5, 1.55, -15.2], [3.3, 1.4, -18.1], 42),
-  ], true);
-  const camAt = t => { const c = cam(t); c[0] += .02 * Math.sin(t * 1.7); c[1] += .015 * Math.sin(t * 2.3); return c; };   // light handheld drift: never a still camera
-  let hP = V(...W3(3.3, 1.45, -18.3)), hC = V(...W3(-3.3, 1.45, -18.0));
-  const FT = focusTrack([[0, () => hP], [TL(2), () => hC, { pull: .4 }], [TL(3), () => hP, { pull: .4 }], [TL(4), [...W3(0, 2.1, -19.7)], { look: 'wide', pull: .5 }], [TL(5), phone.position.toArray(), { look: 'close', pull: .5 }],
-    [TL(6), [...W3(0, 2.1, -19.7)], { look: 'wide', pull: .4 }], [TL(7), () => hP, { pull: .5 }], [TL(8), [...W3(0, 2.3, -19.7)], { look: 'wide', pull: .5 }], [TL(10), phone.position.toArray(), { look: 'close', pull: .5 }],
-    [TL(11), () => hP, { pull: .4 }], [TL(12), [...W3(0, 1.5, -18.5)], { look: 'wide', pull: .6 }], [TL(13), [...W3(0, 2.1, -19.7)], { look: 'wide', pull: .5 }], [TL(14), () => hP, { pull: .4 }]]);
-  const pickT0 = TL(10) + .8, pickT1 = TL(11) - .35;
-  return {
-    dur: FD, camAt, cuts: [], noDof: [], mbMin: () => 4,
-    update(ts, tc) {
-      const t = tc; place(ctx, camAt(ts)); 
-      drawScreen(t); hud.draw(t);
-      // siren: pulses until "alarme falso" (frame 1 already red)
-      const on = t < tF ? 1 : 0, pu = .5 + .5 * Math.sin(t * 9); sirenMat.emissiveIntensity = on * (.4 + 3.2 * pu); redL.intensity = on * (14 + 60 * pu);
-      // ── Petrov ──
-      let SP = R6.stand(pet.G, PP.toArray(), yP, t, { seed: 2 });
-      if (t < pickT0) SP = A.over(SP, A.hips());
-      else if (t < pickT1 + .4) SP = A.over(SP, A.take(seg(t, pickT0, pickT1), { to: hand, side: 'R', at: HAT }));
-      else SP = A.over(SP, A.hold({ side: 'R', at: HAT }));
-      if (t > TL(3) && t < TL(3) + 1.0) SP = A.over(SP, A.nod(seg(t, TL(3), TL(3) + 1.0), { n: 2, amp: .12 }));
-      const e1 = eP(t); let EP = e1.E; if (talkP(t)) EP = { ...EP, ...R6.talkE(t, 1, 3) };
-      pet.draw({ ...SP, E: EP, sq: e1.sq, lookAt: t < TL(2) ? [...W3(0.4, 2.0, -19.5)] : t < TL(4) ? [...W3(-3.3, 1.5, -18)] : t < TL(12) ? [...W3(0.4, 2.0, -19.7)] : [...W3(2, 1.5, -14)] }, { t });
-      if (pet.J && pet.J.Hc) hP = pet.J.Hc.clone();
-      if (SP.holds && t > pickT0 + .35) A.inHand(pet, 'R', phone, SP); else phone.position.copy(PH), phone.rotation.set(0, 0, 0);
-      // ── colleague: shouts, points at the screen, panics ──
-      let SC = R6.stand(col.G, CP.toArray(), yC, t, { seed: 6 });
-      if (t < TL(3)) SC = A.over(SC, A.yell(t, { side: 'R', k: t > TL(2) ? 1 : .6 }));
-      else if (t < TL(8)) SC = A.over(SC, A.point([...W3(-1.0, 2.1, -19.7)], { side: 'R' }));
-      else if (t < TL(11)) SC = A.over(SC, A.armsUp(.5 + .3 * Math.sin(t * 7)));
-      else SC = A.over(SC, A.hips());
-      const e2 = eC(t); let EC = e2.E; if (talkC(t)) EC = { ...EC, ...R6.talkE(t, 1, 8) };
-      col.draw({ ...SC, E: EC, sq: e2.sq, lookAt: t < TL(4) ? [...W3(3.3, 1.5, -18.2)] : [...W3(-0.4, 2.0, -19.7)] }, { t });
-      if (col.J && col.J.Hc) hC = col.J.Hc.clone();
-      focus(ctx, FT, tc, camAt(tc));
-    },
-  };
+  await import('./world/states_war.js');
+  const E = await (await import('./sets/steppe.js')).build(ctx), sky = await (await import('./world/sky_simple.js')).build(ctx);
+  for (const [s, k] of [['war_dawn', 'dawn'], ['steppe_night', 'night'], ['steppe_summer', 'summer']]) { ctx.setState(s, false, true); sky.set(k); sky.bake(s); }
+  { const Q = L.STATES.steppe_night; Object.assign(Q, { I: 4.2, env: 1.5, post: { ...Q.post, expo: 1.75, sat: 1.25 } }); }
+  const chao = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000).rotateX(-Math.PI / 2), M.matte('#c3d3ee', 1)); ctx.scene.add(chao);
+  const hemi = new THREE.HemisphereLight('#ffffff', '#ffffff', 0); ctx.scene.add(hemi);
+  const bk = K.bunker(ctx), terra = K.terra(ctx), sat = K.satelite(ctx), rad = K.radar(ctx), gua = K.guarita(ctx), mis = Array.from({ length: 5 }, () => K.missil(ctx)), silos = Array.from({ length: 5 }, () => K.silo(ctx));
+  const nuv = K.bolas(ctx, { n: 1500, det: 0, cor: '#ffffff', luz: .16 }), fum = K.bolas(ctx, { n: 420, cor: '#f1e7dc', luz: .10 }), fogo = K.bolas(ctx, { n: 180, cor: '#ff9a4a', luz: .55 }), fone = K.telefone(ctx), cha = K.cha(ctx), acu = K.acucar(ctx), dia = K.diario(ctx);
+  for (const o of [fone, cha, acu, dia]) ctx.scene.add(o.group);
+  const raio = new THREE.Group(), rm = ctx.keepAlpha(new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 4.4, 1.9), transparent: true, opacity: .1, depthWrite: false })); for (const k of [1, .8, .6, .4, .2]) raio.add(new THREE.Mesh(new THREE.CylinderGeometry(.52 * k, .1 * k, 1, 28, 1, true), rm)); ctx.scene.add(raio);
+  const folha = M.G.mesh((() => { const s = new THREE.Shape(); s.moveTo(0, -.12); s.quadraticCurveTo(.1, 0, 0, .13); s.quadraticCurveTo(-.1, 0, 0, -.12); return new THREE.ExtrudeGeometry(s, { depth: .008, bevelEnabled: false }); })(), M.matte('#e8a21c', .7)); ctx.scene.add(folha);
+  const p = R6.make(ctx, PETROV), c = R6.make(ctx, COLEGA), o1 = R6.make(ctx, OPERADOR), o2 = R6.make(ctx, SOLDADO), o3 = R6.make(ctx, { ...OPERADOR, name: 'operador3', hairCol: '#b5561f' }), g = R6.make(ctx, GENERAL);
+  const cara = (q, t, sd = 1, f = 0) => ({ ...R6.expr({ ...R6.EX[q], blink: R6.blink(t, sd) }), ...(f ? R6.talkE(t, 1, sd) : {}) }), por = (b, S, q, t, sd = 1, f = 0) => b.draw({ ...S, E: cara(q, t, sd, f) }, { t });
+  const P = bk.P, OZ = 4000, TZ = 8000, TY = -640, rumo = (a, b) => Math.atan2(b[2] - a[2], b[0] - a[0]);
+  terra.group.position.set(0, TY, TZ);
+  // lugares e luzes: só troca quando muda
+  let lugar = null; const vai = (q, est, ceu, hem = 0) => () => { const C = ctx.camera.position; sky.dome.position.set(C.x, 0, C.z); const k = q + est; if (k === lugar) return; lugar = k; E.group.visible = q === 'campo'; bk.group.visible = q === 'bunker'; terra.group.visible = q === 'espaco'; sky.dome.visible = q === 'campo' || q === 'ceu'; chao.visible = q === 'ceu'; gua.foco.intensity = est === 'steppe_night' ? 60 : 0;
+    if (q === 'campo') E.set({ season: est === 'steppe_night' ? 'night' : 'summer', t: 0 }); if (ceu) sky.set(ceu); ctx.setState(est, q === 'bunker', true); const H = L.STATES[est].hemi; hemi.intensity = 0; if (H) { hemi.color.set(H[0]); hemi.groundColor.set(H[1]); hemi.intensity = H[2] * (hem || 1); } };
+  const BUN = vai('bunker', 'bunker'), NOITE = vai('campo', 'steppe_night', 'snight', 2.2), DIA = vai('campo', 'steppe_summer', 'summer'), TARDE = vai('campo', 'war_dawn', 'dawn'), CEU = vai('ceu', 'steppe_summer', 'summer'), ESP = vai('espaco', 'espaco');
+  const cm = (t0, t1, a, b) => [[t0, ...a], [t1, ...b]], cb = (t0, t1, a, b) => cm(t0, t1, [...P(a[0], a[1], a[2]), ...P(a[3], a[4], a[5]), a[6]], [...P(b[0], b[1], b[2]), ...P(b[3], b[4], b[5]), b[6]]), sb = [0, -4000, 9];
+  // ── peças de cena que se repetem ──
+  const mar = K.nuvens(225, -300, 300, OZ - 330, OZ + 60, -13), VEL = 62, OFF = [[0, 0, 0], [-10, 3.2, -8], [-13, -2.2, 7], [-24, 4.6, -1], [-27, -.6, -15]];
+  const voo = t => { const X = VEL * t, L2 = []; OFF.forEach(([x, y, z], i) => { const q = [X + x + 1.2 * Math.sin(t * 1.3 + i), 8 + y + .5 * Math.sin(t * 2 + i * 2), OZ + z]; mis[i].set({ pos: q, dir: [1, .05 + .02 * Math.sin(t * 1.7 + i), 0], rolo: .5 + i + t * .3, t }); const f = ((q[0] / 2.4) % 1 + 1) % 1; for (let k = 0; k < 24; k++) { const d = 5.0 + (k + f) * 2.4, s = Math.floor(q[0] / 2.4) - k; L2.push({ p: [q[0] - d, q[1] - .05 * d + .35 * Math.sin(s * 1.7), q[2] + .35 * Math.cos(s * 2.3)], r: Math.min(2.6, .4 + d * .055) * (.85 + .3 * h(s, 5)), s, cor: d < 9 ? [2.4, 1.2, .45] : undefined }); } }); fum.set(L2);
+    chao.position.set(X, -17, OZ); const w = 600; nuv.set(mar.map(b => ({ ...b, p: [((b.p[0] - X + 300) % w + w) % w - 300 + X, b.p[1], b.p[2]] }))); };
+  const mesa = (t, S = {}) => { bk.set({ t, alarme: S.alarme ?? 1 }); const pl = S.pulo || 0; fone.group.position.set(...P(.55, .81 + pl * .5, .05)); fone.group.rotation.y = .3; fone.repouso(pl, .25 * Math.sin(t * 40) * (pl > 0 ? 1 : 0)); cha.group.position.set(...P(-.38, .81, .2)); acu.cubos.forEach((m, i) => { m.position.set(...P(-.2 + i * .085, .833, .26)); m.rotation.y = .3 * (h(i, 6) - .5); }); };
+  const corre = (b, x0, z, v, t, sd, q) => { const d = Math.sign(v); por(b, { ...A.over(A.run(b.G, s => P(x0 + d * s, 0, z), Math.abs(v) * t + sd, { lean: .2 }), sd % 2 ? A.armsUp(.6) : {}) }, q, t, sd); };
+  const senta = (b, x, z, t, sd, q = 'scared') => { const S = R6.stand(b.G, P(x, 0, z), -N + .25 * Math.sin(t * 2 + sd), t, { seed: sd, crouch: .9 }); por(b, A.over(S, A.armsUp(.45 + .1 * Math.sin(t * 9 + sd))), q, t, sd); };
+  const DESK = [fone, cha, acu], PET = [-.05, 0, -.72], B0 = [bk, ...DESK];
+
+  const planos = [
+    { t0: 0, porque: '-', luz: CEU, segue: t => VEL * t, cam: cm(0, W(6), [31, 11, OZ + 8.5, 9, 8.6, OZ, 50], [21, 6.2, OZ + 9.5, 7, 8.8, OZ - 1.5, 54]), foco: t => [VEL * t + 9, 8.5, OZ], tremor: .05, sombra: t => [VEL * t, OZ, 40], mostra: [...mis, nuv, fum], anda(t) { voo(t); } },
+    { t0: W(6), porque: 'new place: the bunker in chaos', luz: BUN, cam: cb(W(6), W(11), [1.6, 1.9, 5.6, .1, 1.35, -1, 54], [.5, 1.5, 2.6, -.05, 1.32, -.8, 46]), foco: P(0, 1.3, -.7), tremor: .008, sombra: sb, mostra: [...B0, p, c, o1, o2, o3], anda(t, tc) { mesa(t); const u = tc - W(6);
+      const S = R6.stand(p.G, P(...PET), N - .1, tc, { seed: 2 }); p.draw({ ...A.over(S, A.hold({ side: 'R', at: [.3, .3, -.2] })), E: cara('think', tc, 2), lookAt: P(.6, 1.6, 6) }, { t: tc }); A.inHand(p, 'R', cha.group, { yaw: N - .1, holds: true, vessel: 0 }, { lift: -.06 });
+      corre(o1, -3.6, 1.0, 5.2, u, 1, 'scared'); corre(o2, 4.0, -2.2, -5.0, u, 2, 'yell'); corre(o3, -5.2, -3.2, 4.4, u, 3, 'scared'); senta(c, 1.35, -1.6, tc, 4, 'yell'); } },
+    { t0: W(11), porque: 'close: the colleague shouts', luz: BUN, cam: cb(W(11), W(15), [1.25, 1.7, 1.9, .75, 1.45, -.8, 46], [1.0, 1.62, 1.35, .72, 1.45, -.8, 42]), foco: P(.85, 1.5, -.7), tremor: .014, sombra: sb, mostra: [...B0, p, c, o1], anda(t, tc) { mesa(t);
+      const y = Math.PI - .45, S = A.over(R6.stand(c.G, P(1.02, 0, -.72), y, tc, { seed: 4 }), A.point(P(.45, 1.0 + .05 * Math.sin(tc * 25), .05), { side: 'L', k: 1 })); c.draw({ ...S, lean: .16 + .04 * Math.sin(tc * 23), lookAt: P(.1, 1.45, -.2), E: cara('yell', tc, 4, 1) }, { t: tc }); por(p, { ...R6.stand(p.G, P(.12, 0, -.85), N - .75, tc, { seed: 2 }), lean: -.12, lookAt: P(1.0, 1.5, 0) }, 'deadpan', tc, 2); corre(o1, -4, -3.4, 4.6, tc - W(11), 1, 'scared'); } },
+    { t0: W(15), porque: 'close: Petrov stays calm', luz: BUN, cam: cb(W(15), W(19), [-.95, 1.52, 1.75, -.02, 1.44, -.8, 44], [-.5, 1.55, 1.3, -.02, 1.46, -.8, 40]), foco: P(0, 1.45, -.75), sombra: sb, mostra: [...B0, p, c, o2], anda(t, tc) { mesa(t); const f = tc > T(16) - .05; const S = A.over(R6.stand(p.G, P(...PET), N + .25, tc, { seed: 2 }), { hands: { R: { head: [.75, 1.25, .1 + .1 * Math.sin(tc * 7)], kind: 'point', dirB: [0, 0, 1] } } }); por(p, { ...S, lookAt: P(-.6, 1.5, 3) }, f ? 'think' : 'deadpan', tc, 2, tc < T(18) + .5 ? 1 : 0);
+      por(c, A.over(R6.stand(c.G, P(.95, 0, -1.5), N + .5, tc, { seed: 4 }), { hands: { L: { head: [.3, .9, .3], kind: 'open' }, R: { head: [.3, .9, .3], kind: 'open' } } }), 'scared', tc, 4); corre(o2, 5, -3.4, -4.6, tc - W(15), 2, 'yell'); } },
+    { t0: W(19), porque: 'new place: outside, night', luz: NOITE, cam: cm(W(19), W(22), [-66, 9.5, 17, -60, 2.2, -2, 48], [-62.5, 2.6, 10.5, -60, 2.4, -1.5, 46]), foco: [-60, 2, 0], sombra: [-60, 0, 20], mostra: [gua, rad, o2], anda(t, tc) { gua.group.position.set(-60, 0, -1); gua.set(0); gua.luz.material.color.setRGB(3 + 14 * (.5 + .5 * Math.sin(t * 9)), .8, .4); rad.group.position.set(-52.5, 0, -2.5); rad.set(t * 1.5 + 2); por(o2, A.over(R6.walk(o2.G, s => [-64.5 + s, 0, 2.6], 1.5 * (tc - W(19)), {}), {}), 'calm', tc, 5); } },
+    { t0: W(22), porque: 'new place: space', luz: ESP, cam: cm(W(22), W(25), [5.5, 4.2, TZ + 9.5, .3, .5, TZ, 52], [1.6, 1.0, TZ + 7.6, .1, .2, TZ, 50]), foco: [0, 0, TZ + 1], sombra: [0, TZ, 12], mostra: [sat], anda(t) { const u = t - W(22), a = ss(seg(u, .35, .6)); terra.set({ t, dir: [.75, .35, .55], giro: 2.2 + u * .02, comSol: false }); sat.group.position.set(.1, .3 * Math.sin(u), TZ); sat.group.rotation.set(-.12, .22 + .1 * u, .10); sat.set({ olho: [.1 - .3 * a, -.75 * a], aberto: .35 + .75 * a, vermelho: a * (.5 + .5 * Math.sin(t * 22)) }); } },
+    { t0: W(25), porque: 'new place: a silo in the USA', luz: DIA, cam: [[W(25), 97.5, 5.2, 9.2, 91, .3, 0, 50], [T(28) - .1, 96.4, 3.0, 8.0, 90.4, 1.2, 0, 52], [T(28) + .75, 96.3, .95, 8.2, 90, 9, 0, 58], [W(31), 96.1, .9, 8.2, 90, 38, 0, 62]], foco: [90, 3, 0], tremor: .03, sombra: [90, 0, 26], mostra: [silos[0], mis[0], fum], anda(t) { const t1 = T(28) - .12, u = t - t1, alt = q => -14 + Math.max(0, 7 * (q - t1) + 24 * Math.pow(Math.max(0, q - t1), 2)); silos[0].group.position.set(90, 0, 0); silos[0].set(ss(seg(t, W(25) + .15, T(28) - .15))); mis[0].set({ pos: [90, alt(t), 0], dir: [0, 1, 0], rolo: .6, fogo: u > 0 ? 1 : 0, t }); fum.set(K.coluna(t, t1, 90, 0, alt, 1)); } },
+    { t0: W(31), porque: 'aerial: four more launches', luz: DIA, cam: cm(W(31), W(37), [84, 38, 60, 97, 8, -12, 56], [90, 30, 54, 97, 17, -14, 61]), foco: [92, 8, -6], tremor: .03, sombra: [92, -4, 46], mostra: [...silos, ...mis, fum], anda(t) { const XZ = [[90, 0], [78, -13], [108, -11], [96, -24], [116, -27]], T0 = [T(28) - .12, T(32), T(35), T(35) + .22, T(35) + .44], L2 = []; XZ.forEach(([x, z], i) => { const alt = q => -14 + Math.max(0, 9 * (q - T0[i]) + (i ? 17 : 11) * Math.pow(Math.max(0, q - T0[i]), 2)); silos[i].group.position.set(x, 0, z); silos[i].set(ss(seg(t, T0[i] - .5, T0[i] - .1))); mis[i].set({ pos: [x, alt(t), z], dir: [0, 1, 0], rolo: i, fogo: t > T0[i] ? 1 : 0, t }); const q = K.coluna(t, T0[i], x, z, alt, 1); L2.push(...(i ? q : q.filter(b => b.p[1] < 60))); }); fum.set(L2); } },
+    { t0: W(37), porque: 'close: the red telephone', luz: BUN, cam: cb(W(37), W(43), [.95, 1.12, 1.25, .5, .98, -.1, 40], [.78, 1.06, .95, .42, 1.12, -.2, 44]), foco: t => P(.55, t < T(40) ? .95 : 1.1, t < T(40) ? .05 : -.4), tremor: .01, sombra: sb, mostra: [...B0, p, c, o1, o2, o3], anda(t, tc) { mesa(t, { pulo: .05 * Math.abs(Math.sin(t * 26)) * (Math.sin(t * 7) > -.3 ? 1 : 0) }); por(p, { ...R6.stand(p.G, P(-.25, 0, -.8), N - .5, tc, { seed: 2 }), lookAt: P(.55, .9, .05) }, 'gulp', tc, 2);
+      [[c, .95, -.95, 'yell', 'R'], [o1, .45, -1.7, 'scared', 'L'], [o2, 1.5, -1.75, 'yell', 'R'], [o3, -.9, -1.9, 'scared', 'L']].forEach(([b, x, z, q, s], i) => { const a = P(x, 0, z); por(b, { ...A.over(R6.stand(b.G, a, rumo(a, P(.55, 0, .05)), tc, { seed: i + 3 }), A.point(P(.55, .95, .05), { side: s, k: 1 })), bob: .03 * Math.abs(Math.sin(tc * 11 + i)) }, q, tc, i + 3, i % 2 ? 0 : 1); }); } },
+    { t0: W(43), porque: 'imagined: the end of the world', luz: TARDE, cam: cm(W(43), W(52), [.4, 2.3, 15.5, 4, 19, -120, 52], [1.6, 2.0, 11.5, 5, 32, -120, 58]), foco: [4, 20, -110], tremor: .05, sombra: [0, 0, 40], mostra: [fogo, p, c], anda(t, tc) { const u = t - W(43); fogo.set(K.cogumelo(u * 1.5 + .35, 5, -140, 1.35)); [[p, .1, 2], [c, 1.75, 4]].forEach(([b, x, s]) => { const v = ss(seg(u, .9, 1.2)); por(b, { ...A.over(R6.stand(b.G, [x + 1, 0, 6.0], -N, tc, { seed: s }), A.armsUp(.25 + .2 * v)), lean: -.05 - .1 * v }, 'scared', tc, s); }); } },
+    { t0: W(52), porque: 'close: Petrov thinks', luz: BUN, cam: cb(W(52), W(55), [.75, 1.42, 1.5, 0, 1.42, -.75, 40], [.4, 1.5, 1.05, 0, 1.47, -.75, 38]), foco: P(0, 1.5, -.7), sombra: sb, mostra: [...B0, p, o1, o2], anda(t, tc) { mesa(t); por(p, { ...A.over(R6.stand(p.G, P(...PET), N - .2, tc, { seed: 2 }), { hands: { R: { head: [.75, .25, -.75], kind: 'open' } } }), head: { tilt: .12, pitch: -.05 } }, 'think', tc, 2); corre(o1, -4.6, -3.2, 5, tc - W(52), 1, 'scared'); corre(o2, 4.6, -2.4, -5, tc - W(52), 2, 'yell'); } },
+    { t0: W(55), porque: 'macro: five sugar cubes as missiles', luz: BUN, cam: [[W(55), ...P(-.5, 1.0, 1.15), ...P(0, 1.08, -.3), 46], [T(60), ...P(.05, .97, 1.08), ...P(0, 1.1, -.3), 45], [W(63), ...P(.25, .98, 1.12), ...P(0, 1.16, -.4), 46]], foco: t => P(0, t < T(60) ? .84 : 1.2, t < T(60) ? .2 : -.45), sombra: sb, mostra: [...B0, p], anda(t, tc) { mesa(t); acu.cubos.forEach((m, i) => { const a = T(56) + i * .24, q = seg(t, a, a + .16); m.position.set(...P(-.17 + i * .085, .833 + .16 * (1 - q), .26)); m.visible = t > a; m.scale.set(1, 1 + .3 * bump(t, a + .14, a + .26) * -1, 1); });
+      const i = Math.max(0, Math.min(4, Math.floor((t - T(56)) / .24))), f = tc > T(56) + 1.3; por(p, { ...A.over(R6.stand(p.G, P(-.02, 0, -.62), N, tc, { seed: 2, crouch: .8 }), { hands: { R: f ? { head: [.8, -.15, -.9], kind: 'fist' } : { grip: V(...P(-.17 + i * .085, .93 + .05 * Math.abs(Math.sin(tc * 13)), .2)), kind: 'pinch' } } }), lean: .22, lookAt: P(-.17 + i * .085, .85, .4) }, 'think', tc, 2, 1); } },
+    { t0: W(63), porque: 'new place: the ground radar', luz: NOITE, cam: cm(W(63), W(71), [-114.5, 1.3, 9.5, -119, 2.8, -1, 50], [-117.0, 1.6, 7.2, -119.3, 2.3, -.5, 50]), foco: [-118.5, 1.8, 1], sombra: [-119, 0, 18], mostra: [rad, o1, o3], anda(t, tc) { rad.group.position.set(-119.4, 0, -2.2); rad.set(t * 2.1); const f = tc > T(68) - .05, S = R6.stand(o1.G, [-117.9, 0, 1.6], N - .2, tc, { seed: 3 }); por(o1, A.over(S, f ? { hands: { L: { a: [.62, .5, .15 + .08 * Math.sin(tc * 12)], kind: 'open' }, R: { a: [.62, .5, .15 + .08 * Math.sin(tc * 12)], kind: 'open' } }, head: { tilt: .2 * Math.sin(tc * 7) } } : { hands: { L: { head: [.8, .5, .1], kind: 'fist' }, R: { head: [.8, .5, .1], kind: 'fist' } }, head: { pitch: .35, yaw: .4 * Math.sin(tc * 2) } }), f ? 'deadpan' : 'think', tc, 3); por(o3, { ...R6.sit(o3.G, [-120.6, 0, .6], N, .4), head: { pitch: -.35 + .08 * Math.sin(tc * 3), tilt: .2 } }, 'tired', tc, 6); } },
+    { t0: W(71), porque: 'action: he grabs the telephone', luz: BUN, cam: cb(W(71), W(75), [1.5, 1.2, .95, .5, .98, 0, 42], [.95, 1.45, 1.35, .15, 1.36, -.5, 42]), foco: t => P(.45, t < T(73) ? .95 : 1.35, t < T(73) ? .05 : -.6), sombra: sb, mostra: [...B0, p, c, o1, o2], anda(t, tc) { mesa(t); const u = ss(seg(tc, T(72), T(72) + .3)), v = ss(seg(tc, T(73) - .1, T(74) + .2)), y = N - .35, S0 = R6.stand(p.G, P(.02, 0, -.72), y, tc, { seed: 2 }), base = V(...P(.55, 1.0, .03)); const S = A.over(S0, { hands: { L: v > 0 ? { mix: [{ grip: base, kind: 'fist' }, { head: [.35, .98, -.25], kind: 'fist' }, v] } : { mix: [null, { grip: base.clone().add(V(0, .35 * (1 - u), 0)), kind: 'fist' }, u] } } }); por(p, { ...S, lookAt: v > .5 ? P(1, 1.5, 3) : P(.55, .9, .05) }, v > .4 ? 'deadpan' : 'effort', tc, 2); if (v > 0) noFone(p); 
+      [[c, 1.25, -1.5], [o1, -1.0, -1.7], [o2, .55, -2.2]].forEach(([b, x, z], i) => por(b, A.over(R6.stand(b.G, P(x, 0, z), rumo(P(x, 0, z), P(0, 0, -.7)), tc, { seed: i + 4 }), { hands: { L: { head: [.7, .35, -.7], kind: 'open' }, R: { head: [.7, .35, -.7], kind: 'open' } } }), 'gulp', tc, i + 4)); } },
+    { t0: W(75), porque: 'close: false alarm', luz: BUN, cam: cb(W(75), W(78), [-.6, 1.35, 1.75, .05, 1.42, -.72, 46], [-.25, 1.42, 1.1, .05, 1.47, -.72, 42]), foco: P(.03, 1.45, -.7), tremor: .008, sombra: sb, mostra: [...B0, p, c, o1], anda(t, tc) { mesa(t); const S = A.over(R6.stand(p.G, P(.02, 0, -.72), N + .1, tc, { seed: 2 }), { hands: { L: { head: [.35, .98, -.25], kind: 'fist' }, R: { a: [.55, .35, -.1 + .2 * Math.sin(tc * 11)], kind: 'open' } } }); por(p, { ...S, lookAt: P(-.3, 1.5, 4), bob: .012 * Math.sin(tc * 15) }, 'yell', tc, 2, tc < T(77) + .6 ? 1 : 0); noFone(p); const q = ss(seg(tc, T(77), T(77) + .45)); por(c, { ...R6.stand(c.G, P(-.95, 0, -1.7), N - .3, tc, { seed: 4, crouch: .97 - .75 * q * q }), roll: .35 * q }, q > .1 ? 'tired' : 'surprise', tc, 4); por(o1, A.over(R6.stand(o1.G, P(1.1, 0, -1.9), N + .4, tc, { seed: 6 }), { hands: { L: { head: [.35, .85, 0], kind: 'open' }, R: { head: [.35, .85, 0], kind: 'open' } } }), 'scared', tc, 6); } },
+    { t0: W(78), porque: 'from above: everyone waits', luz: BUN, cam: cb(W(78), W(82), [-1.6, 3.35, 3.6, .1, .75, -.9, 60], [.9, 3.3, 3.1, .05, .8, -.8, 54]), foco: P(0, 1.3, -.7), sombra: sb, mostra: [...B0, p, c, o1, o2, o3], anda(t, tc) { mesa(t, { alarme: .35 }); const olha = P(.2, 9, 1.5); por(p, { ...R6.stand(p.G, P(...PET), N, tc, { seed: 2 }), lookAt: olha }, 'worry', tc, 2); [[c, 1.2, -.5], [o1, -1.25, -.7], [o2, .75, -1.75], [o3, -.75, -1.9]].forEach(([b, x, z], i) => por(b, { ...A.over(R6.stand(b.G, P(x, 0, z), N + .3 * (i % 2 ? 1 : -1), tc, { seed: i + 3, crouch: .82 }), { hands: { L: { head: [.7, .3, -.7], kind: 'open' }, R: { head: [.7, .3, -.7], kind: 'open' } } }), lookAt: olha, roll: .02 * Math.sin(tc * 34 + i) }, i % 2 ? 'scared' : 'gulp', tc, i + 3)); } },
+    { t0: W(82), porque: 'close: the clock runs', luz: BUN, cam: cb(W(82), W(85) - .1, [-2.0, 1.5, 1.9, -1.55, 1.95, -3.4, 46], [-1.3, 1.62, 1.0, -1.5, 2.0, -3.4, 43]), foco: t => P(-1.5, t < T(83) + .2 ? 2.5 : 1.5, t < T(83) + .2 ? -6.3 : -2.2), sombra: sb, mostra: [bk, p, c], anda(t, tc) { bk.set({ t, alarme: .35 }); const u = t - W(82); bk.rel.set(15 + 23 * Math.pow(seg(u, 0, 1.35), 1.4), 60 * u * 2.2); por(p, { ...R6.stand(p.G, P(-2.08, 0, -2.2), N + .1, tc, { seed: 2 }), lookAt: P(-1.5 + 2 * Math.sin(tc * 4), 1.7, 1) }, 'gulp', tc, 2); por(c, { ...A.over(R6.stand(c.G, P(-.92, 0, -2.2), N - .1, tc, { seed: 4 }), { hands: { L: { head: [.8, -.25, -.45], kind: 'fist' }, R: { head: [.8, -.25, -.45], kind: 'fist' } } }), roll: .02 * Math.sin(tc * 36) }, 'scared', tc, 4); } },
+    { t0: W(85) - .1, porque: 'outside at sunrise: nothing fell', luz: TARDE, cam: cm(W(85) - .1, W(90), [-58.6, 1.2, 6.6, -60, 1.75, 0, 46], [-59.4, 1.55, 5.0, -60, 1.7, 0, 44]), foco: [-60, 1.5, .8], sombra: [-60, 0, 16], mostra: [gua, p, c, folha], anda(t, tc) { gua.group.position.set(-60, 0, -1); gua.set(1); gua.luz.material.color.setRGB(.5, .1, .1); const u = tc - W(85) + .1, s = ss(seg(u, 0, .45)); por(p, { ...R6.stand(p.G, [-60.42, 0, .15 + .7 * s], N, tc, { seed: 2 }), lookAt: u < .7 ? [-59.2, 3.4, 6] : [-59.4, 1.2, 3] }, u < .7 ? 'worry' : 'smile', tc, 2); por(c, u < .95 ? { ...R6.stand(c.G, [-59.5, 0, .1 + .7 * s], N, tc, { seed: 4, crouch: .97 - .5 * ss(seg(u, .76, .95)) }), lookAt: [-59.5, 3.4, 5] } : { ...R6.sit(c.G, [-59.5, 0, .72], N, .05), roll: .16 * bump(u, .95, 1.3), head: { tilt: .3 * Math.sin(u * 9) } }, u < .75 ? 'gulp' : 'strain', tc, 4); const f = seg(u, .1, .78); folha.position.set(-59.5 + .25 * Math.sin(t * 6) * (1 - f), 3.1 - 1.12 * f - .9 * ss(seg(u, .82, 1.1)), 1.05); folha.rotation.set(1.2 + Math.sin(t * 5), t * 3, .5); } },
+    { t0: W(90), porque: 'space: the Sun is the culprit', luz: ESP, cam: cm(W(90), W(94), [0, 16, TZ + 34, 3, -14, TZ - 60, 46], [2, 11, TZ + 28, 7, -9, TZ - 60, 52]), foco: [4, 8, TZ - 40], sombra: [0, TZ, 12], mostra: [sat], anda(t) { const u = t - W(90); terra.set({ t, dir: [.16, -.13 + .19 * ss(seg(u, .1, T(93) - T(90) + .1)), -1], giro: 1.0, brilho: .4 }); sat.group.position.set(-2.2 + u, 6.5, TZ + 4); sat.group.rotation.set(.1, Math.PI - .5, .1); sat.set({ olho: [.6, 0], aberto: .9 }); } },
+    { t0: W(94), porque: 'space: the glare fools the satellite', luz: ESP, cam: [[W(94), -1.0, .8, TZ + 9.2, .4, -.1, TZ, 52], [T(98), .2, .7, TZ + 8.3, .05, 0, TZ, 50], [W(101), .5, .8, TZ + 7.8, -.25, .1, TZ, 50]], foco: [0, 0, TZ + 1.5], sombra: [0, TZ, 12], mostra: [sat, raio], anda(t) { const u = t - W(94), q = seg(t, T(99) - .12, T(100) + .1), tr = t < T(99) ? .03 * Math.sin(t * 47) : 0; const rf = [-3.4 + .3 * u]; terra.set({ t, dir: [.35, .5, .8], giro: 1.02 + u * .01, comSol: false, reflexo: [rf[0], TY * -1 - 21, 6, .012 + .010 * ss(seg(u, .1, .5)) * (1 + .3 * Math.sin(t * 27))] }); { const a = V(rf[0], -21, TZ + 6), b = V(0, 0, TZ + 1.9), L1 = a.distanceTo(b); raio.position.copy(a).lerp(b, .5); raio.quaternion.setFromUnitVectors(V(0, 1, 0), b.sub(a).normalize()); raio.scale.set(1, L1, 1); rm.opacity = .085 * ss(seg(u, .15, .5)) * (.8 + .2 * Math.sin(t * 27)); } sat.group.position.set(tr, .15 * Math.sin(u * 2), TZ); sat.group.rotation.set(-.1 + tr, -.2 + .08 * u, -.08 + tr); sat.set({ olho: [.4 * Math.sin(t * 19), .4 * Math.cos(t * 23)], aberto: u < .3 ? 1.1 : .42 + .12 * Math.sin(t * 31), oculos: t > T(98) + .1 ? 1 - Math.pow(1 - q, 3) : null }); } },
+    { t0: W(101), porque: 'day: the reprimand', luz: DIA, cam: cm(W(101), W(107), [-57.4, 1.35, 5.6, -60.05, 1.45, .8, 44], [-58.6, 1.5, 4.7, -60.05, 1.5, .8, 42]), foco: [-60, 1.5, .9], tremor: .008, sombra: [-60, 0, 16], mostra: [gua, p, g], anda(t, tc) { gua.group.position.set(-60, 0, -1); gua.set(.3); const f = tc > T(105) - .08, v = f ? 1 : 0, S = R6.stand(g.G, [-59.35, 0, .9], Math.PI - .5, tc, { seed: 7 }); por(g, f ? { ...A.over(S, A.yell(tc, { side: 'R' })), lean: .22 + .04 * Math.sin(tc * 21), lookAt: [-60.6, 1.45, 1.4] } : { ...A.over(S, A.hips({})), lookAt: [-60.6, 1.5, 1.4] }, f ? 'yell' : 'smile', tc, 7, v); por(p, { ...R6.stand(p.G, [-60.75, 0, .9], .55, tc, { seed: 2 }), lean: -.05 - .16 * ss(seg(tc, T(105) - .08, T(105) + .12)), hatUp: f ? .3 : 0, lookAt: [-59.3, 1.6, 1.5] }, f ? 'scared' : 'proud', tc, 2); } },
+    { t0: W(107), porque: 'close: the empty logbook', luz: DIA, cam: cm(W(107), W(114), [-61.2, 1.62, 3.5, -60.3, 1.32, .8, 42], [-60.6, 1.55, 3.0, -60.3, 1.38, .8, 42]), foco: [-60.3, 1.35, 1.2], sombra: [-60, 0, 16], mostra: [gua, p, g, dia], anda(t, tc) { gua.group.position.set(-60, 0, -1); gua.set(.3); const e = Math.pow(1 - seg(tc, W(107), W(107) + .22), 2), cx = -60.42 + .8 * e, bate = .03 * Math.abs(Math.sin((tc - T(109)) * 14)) * (tc > T(109) ? 1 : 0); dia.group.position.set(cx, 1.1 + .1 * e + bate, 1.32); dia.group.rotation.set(-.25, .12, .05 * Math.sin(tc * 9)); dia.group.scale.setScalar(1.15);
+      por(p, { ...A.over(R6.stand(p.G, [-60.45, 0, .85], N - .1, tc, { seed: 2 }), { hands: { L: { grip: V(cx + .4, 1.05 + bate, 1.3), kind: 'fist' }, R: { grip: V(cx - .4, 1.05 + bate, 1.3), kind: 'fist' } } }), lookAt: tc > T(112) ? [-60.8, 1.6, 4] : [cx, .9, 1.6] }, tc > T(112) ? 'worry' : 'gulp', tc, 2); por(g, { ...A.over(R6.stand(g.G, [-59.55, 0, .45], Math.PI - .9, tc, { seed: 7 }), A.point([cx + .1, 1.2 + bate, 1.4], { side: 'R', k: 1 })), lookAt: [-60.5, 1.3, 1.5] }, 'yell', tc, 7, 1); } },
+    { t0: W(114), porque: 'sunrise: the quiet hero', luz: TARDE, cam: cm(W(114), W(121), [-54.5, 5.2, 9.5, -59.6, 4.1, -3.4, 46], [-57.6, 4.5, 5.2, -60, 4.15, -3.4, 44]), foco: [-60, 4.2, -3.2], sombra: [-60, 0, 20], mostra: [gua, p, cha, c], anda(t, tc) { gua.group.position.set(-60, 0, -1); gua.set(0); const u = tc - W(114), D = A.drink(.12 + .5 * seg(u, .1, 1.7), { side: 'R' }), S = { ...R6.sit(p.G, [-60.35, 3.42, -3.4], N - .45, .02) }, q = A.over(S, D); p.draw({ ...q, E: cara(u > 1.5 ? 'smile' : 'calm', tc, 2) }, { t: tc }); A.inHand(p, 'R', cha.group, { yaw: N - .45, holds: true, vessel: D.vessel || 0 }, { lift: -.06 }); por(c, { ...R6.sit(c.G, [-59.35, 3.36, -3.4], N + .2, .02), head: { tilt: .35, pitch: -.2 } }, 'tired', tc, 4); } },
+    { t0: W(121), porque: 'back to the first image (loop)', luz: CEU, segue: t => VEL * (t - END), cam: cm(W(121), END, [49, 15.5, OZ + 6.5, 9, 8.2, OZ, 44], [31, 11, OZ + 8.5, 9, 8.6, OZ, 50]), foco: t => [VEL * (t - END) + 9, 8.5, OZ], tremor: .05, sombra: t => [VEL * (t - END), OZ, 40], mostra: [...mis, nuv, fum], anda(t) { voo(t - END); } },
+  ];
+  function noFone(b) { const q = b.palm('L'); fone.fone.parent.worldToLocal(q); fone.fone.position.copy(q); fone.fone.rotation.set(0, -.3, 1.35); }
+  const F = filme(ctx, planos, { dur: END }), up = F.update; F.update = (ts, tc) => { acu.cubos.forEach(m => { m.visible = true; m.scale.set(1, 1, 1); }); up(ts, tc); };
+  return F;
 }

@@ -1,0 +1,114 @@
+{
+ "vozes": {
+  "narrador": [
+   "pm_alex",
+   1.14
+  ],
+  "petrov": [
+   "pm_santa",
+   1.05
+  ],
+  "colega": [
+   "pm_alex",
+   1.3
+  ]
+ },
+ "linhas": [
+  {
+   "id": "l1",
+   "voz": "narrador",
+   "texto": "Cinco mísseis nucleares estão a caminho, e só um homem duvida!",
+   "pausa": 0.12
+  },
+  {
+   "id": "l2",
+   "voz": "colega",
+   "texto": "Avisa os chefes, agora!",
+   "pausa": 0.12
+  },
+  {
+   "id": "l2",
+   "voz": "petrov",
+   "texto": "Calma. Isso está estranho.",
+   "pausa": 0.2
+  },
+  {
+   "id": "l3",
+   "voz": "narrador",
+   "texto": "União Soviética, 1983. Um satélite avisa: os Estados Unidos lançaram um míssil!",
+   "pausa": 0.14
+  },
+  {
+   "id": "l4",
+   "voz": "narrador",
+   "texto": "Depois, mais um. E mais três.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l5",
+   "voz": "narrador",
+   "texto": "A regra manda avisar na hora. E a resposta pode ser o fim do mundo.",
+   "pausa": 0.18
+  },
+  {
+   "id": "l6",
+   "voz": "narrador",
+   "texto": "Mas Petrov pensa:",
+   "pausa": 0.06
+  },
+  {
+   "id": "l6",
+   "voz": "petrov",
+   "texto": "Quem começa uma guerra com só cinco mísseis?",
+   "pausa": 0.16
+  },
+  {
+   "id": "l7",
+   "voz": "narrador",
+   "texto": "E os radares em terra não veem nada.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l8",
+   "voz": "narrador",
+   "texto": "Ele pega o telefone:",
+   "pausa": 0.06
+  },
+  {
+   "id": "l8",
+   "voz": "petrov",
+   "texto": "É alarme falso!",
+   "pausa": 0.22
+  },
+  {
+   "id": "l9",
+   "voz": "narrador",
+   "texto": "Agora só resta esperar. Os minutos passam.",
+   "pausa": 0.3
+  },
+  {
+   "id": "l10",
+   "voz": "narrador",
+   "texto": "E nada cai do céu.",
+   "pausa": 0.2
+  },
+  {
+   "id": "l11",
+   "voz": "narrador",
+   "texto": "O culpado? O Sol! O reflexo nas nuvens enganou o satélite.",
+   "pausa": 0.16
+  },
+  {
+   "id": "l12",
+   "voz": "narrador",
+   "texto": "E o prêmio dele? Uma bronca, por não ter anotado tudo no diário.",
+   "pausa": 0.16
+  },
+  {
+   "id": "l13",
+   "voz": "narrador",
+   "texto": "Você só está vendo este vídeo porque, naquela noite,",
+   "pausa": 0.08
+  }
+ ]
+}

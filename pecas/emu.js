@@ -1,5 +1,5 @@
 // props/emu.js: a flock of cartoon emus with a run cycle, drawn as instanced parts (one draw call per part for the whole flock).
-//   flock(ctx, { n = 60 }) → { group, set(list), beak(e) }
+//   flock(ctx, { n = 60, k = 1 (feather detail; .2 for a crowd of hundreds seen from afar) }) → { group, set(list), beak(e) }
 //   e = { p: [x, y, z] ground point, yaw (0 = +X, + toward +Z), s = 1 (scale), run 0–1, ph (cycle phase = distance / STRIDE), neck 0–1 (upright → stretched forward), lean (body pitch),
 //         hy / hp (head yaw / pitch relative to the bird), lid 0–1 (angry eyelid), jaw 0–1 (open beak), tint (brightness) }
 //   beak(e) → world point at the tip of the beak (to hang an object in it) and crown(e) → { p, q } on top of the head (a hat). Pure functions of their arguments.
@@ -13,20 +13,20 @@ const L1 = .47, L2 = .56, HIP = [-.04, -.17, .13], BODY_Y = 1.14, NB = [.40, .20
 const colored = (g, fn) => { g = g.index ? g.toNonIndexed() : g; const p = g.attributes.position, c = new Float32Array(p.count * 3), q = new THREE.Color(); for (let i = 0; i < p.count; i++) { q.set(fn(p.getX(i), p.getY(i), p.getZ(i))); c.set([q.r, q.g, q.b], i * 3); } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.deleteAttribute('uv'); return g; };
 const mix = (a, b, u) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), clamp(u)).getHexString();
 
-function bodyG() {
+function bodyG(Q) { const NF = Math.round(780 * Q), W = 1 / Math.sqrt(Q);
   const out = [colored(new THREE.SphereGeometry(1, 28, 18).scale(.56, .36, .33), (x, y) => mix('#3a2a20', '#6d4e35', y / .36 * .5 + .5))];
-  for (let i = 0; i < 780; i++) {                                                   // shaggy feathers: flat blades that hang back and down
-    const a = Math.acos(1 - 2 * (i + .5) / 780), b = i * 2.39996, n = V(Math.cos(a), Math.sin(a) * Math.sin(b), Math.sin(a) * Math.cos(b)); 
+  for (let i = 0; i < NF; i++) {                                                   // shaggy feathers: flat blades that hang back and down
+    const a = Math.acos(1 - 2 * (i + .5) / NF), b = i * 2.39996, n = V(Math.cos(a), Math.sin(a) * Math.sin(b), Math.sin(a) * Math.cos(b)); 
     const L = (.24 + .2 * h(i, 1) + (n.x < -.45 ? .14 : 0)) * (n.x > .7 ? .6 : 1), p = V(n.x * .53, n.y * .34, n.z * .31), d = V(-1.0 + .35 * h(i, 21) + (n.x > .5 ? .7 : 0), -.55 - .5 * Math.abs(n.z) - .4 * h(i, 22), n.z * .3 + .5 * (h(i, 23) - .5)).addScaledVector(n, .26).normalize(), c0 = mix('#5b4130', '#96704c', .25 + .5 * h(i, 2) + .25 * n.y), c1 = mix('#a88258', '#dcb482', h(i, 3));
-    const g = new THREE.ConeGeometry(.034, L, 5, 2).scale(1, 1, .5).translate(0, L * .42, 0).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d)).translate(p.x, p.y, p.z);
+    const g = new THREE.ConeGeometry(.034 * W, L, Q < 1 ? 3 : 5, Q < 1 ? 1 : 2).scale(1, 1, .5).translate(0, L * .42, 0).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d)).translate(p.x, p.y, p.z);
     out.push(colored(g, (x, y, z) => mix(c0, c1, V(x, y, z).sub(p).dot(d) / L))); }
   const g = M.G.merge(out); return g;
 }
-function neckG() {
+function neckG(Q) {
   const c = new THREE.CatmullRomCurve3([V(-.10, -.14, 0), V(0, .06, 0), V(.10, .26, 0), V(.06, .5, 0), V(...NEND)]), g = new THREE.TubeGeometry(c, 22, 1, 14), p = g.attributes.position, uv = g.attributes.uv, q = V();
   for (let i = 0; i < p.count; i++) { const u = uv.getX(i), a = c.getPoint(u), r = lerp(.165, .062, Math.pow(u, .6)); q.fromBufferAttribute(p, i).sub(a).multiplyScalar(r).add(a); p.setXYZ(i, q.x, q.y, q.z); }
   g.computeVertexNormals(); const out = [colored(g, (x, y) => mix(mix('#5b4130', '#7f95ab', (y - .12) / .3), '#9dbdd2', (y - .4) / .3))];
-  for (let i = 0; i < 90; i++) { const u = .02 + .42 * h(i, 4), a = c.getPoint(u), t = i * 2.4, r = lerp(.165, .062, Math.pow(u, .6)), L = .16 + .08 * h(i, 5), d = V(-.35 + .2 * h(i, 6), -1, Math.sin(t) * .3).normalize(), o = V(Math.cos(t) * r * .9, 0, Math.sin(t) * r * .9).add(a);
+  for (let i = 0; i < 90 * Q; i++) { const u = .02 + .42 * h(i, 4), a = c.getPoint(u), t = i * 2.4, r = lerp(.165, .062, Math.pow(u, .6)), L = .16 + .08 * h(i, 5), d = V(-.35 + .2 * h(i, 6), -1, Math.sin(t) * .3).normalize(), o = V(Math.cos(t) * r * .9, 0, Math.sin(t) * r * .9).add(a);
     out.push(colored(new THREE.ConeGeometry(.019, L, 5).translate(0, L * .4, 0).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d)).translate(o.x, o.y, o.z), () => mix('#4a3324', '#8d6a47', h(i, 7)))); }
   return M.G.merge(out);
 }
@@ -43,12 +43,12 @@ const thighG = () => { const out = [colored(new THREE.CylinderGeometry(.075, .15
 const shankG = () => M.G.merge([colored(new THREE.CylinderGeometry(.03, .038, L2, 9).translate(0, -L2 / 2, 0), (x, y) => mix('#6e655c', '#857a6c', -y / L2)), colored(new THREE.SphereGeometry(.05, 10, 8), () => '#5e564f')]);
 const footG = () => M.G.merge([[0, .25, .036], [.62, .19, .03], [-.62, .19, .03]].map(([a, L, r]) => colored(new THREE.CapsuleGeometry(r, L, 4, 8).rotateZ(-Math.PI / 2).scale(1, .8, 1).translate(L * .5, .0, 0).rotateY(a), x => mix('#857a6c', '#3a3330', (x - .14) / .1))));
 
-export function flock(ctx, { n = 60, outline = .011 } = {}) {
+export function flock(ctx, { n = 60, k: Q = 1, outline = .011 } = {}) {
   const group = new THREE.Group(); group.name = 'emus'; ctx.scene.add(group);
   const std = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .82, envMapIntensity: .6 }), white = new THREE.MeshPhysicalMaterial({ color: '#fffdf4', roughness: .2, clearcoat: 1, envMapIntensity: .8 }), black = new THREE.MeshPhysicalMaterial({ color: '#0c0a0d', roughness: .15, clearcoat: 1 });
   const ink = new THREE.MeshBasicMaterial({ color: '#1d1722', side: THREE.BackSide }); ink.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = position + normalize(normal) * ${outline.toFixed(4)};`); };
   const P = {}, add = (k, g, m, c, ol = true) => { const a = new THREE.InstancedMesh(g, m, c); a.frustumCulled = false; a.castShadow = a.receiveShadow = true; group.add(a); const L = [a]; if (ol) { const b = new THREE.InstancedMesh(g, ink, c); b.frustumCulled = false; b.instanceMatrix = a.instanceMatrix; group.add(b); L.push(b); } P[k] = { m: a, all: L, i: 0 }; };
-  add('body', bodyG(), std, n, false); add('neck', neckG(), std, n); add('head', headG(), std, n); add('jaw', jawG(), std, n);
+  add('body', bodyG(Q), std, n, false); add('neck', neckG(Q), std, n); add('head', headG(), std, n); add('jaw', jawG(), std, n);
   add('thigh', thighG(), std, n * 2); add('shank', shankG(), std, n * 2); add('foot', footG(), std, n * 2);
   { const g = new THREE.SphereGeometry(1, 24, 16).scale(.6, .4, .37), b = new THREE.InstancedMesh(g, ink, n); b.frustumCulled = false; b.instanceMatrix = P.body.m.instanceMatrix; group.add(b); P.body.all.push(b); }
   add('eye', new THREE.SphereGeometry(.062, 18, 14), white, n * 2); add('pupil', new THREE.SphereGeometry(.03, 12, 10), black, n * 2, false);

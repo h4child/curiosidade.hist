@@ -1,0 +1,110 @@
+{
+ "vozes": {
+  "narrador": [
+   "pm_alex",
+   1.14
+  ],
+  "personagem": [
+   "pm_santa",
+   1.08
+  ]
+ },
+ "linhas": [
+  {
+   "id": "l1",
+   "voz": "narrador",
+   "texto": "Soldados com metralhadoras perderam uma guerra contra pássaros!",
+   "pausa": 0.1
+  },
+  {
+   "id": "l2",
+   "voz": "narrador",
+   "texto": "O major ri:",
+   "pausa": 0.08
+  },
+  {
+   "id": "l2",
+   "voz": "personagem",
+   "texto": "Isso vai ser fácil!",
+   "pausa": 0.18
+  },
+  {
+   "id": "l3",
+   "voz": "narrador",
+   "texto": "Mas os pássaros não pensam assim.",
+   "pausa": 0.2
+  },
+  {
+   "id": "l4",
+   "voz": "narrador",
+   "texto": "Austrália, 1932. Milhares de emas invadem as plantações de trigo.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l5",
+   "voz": "narrador",
+   "texto": "Os fazendeiros, veteranos de guerra, pedem ajuda ao governo.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l6",
+   "voz": "narrador",
+   "texto": "O governo manda soldados, com duas metralhadoras.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l7",
+   "voz": "narrador",
+   "texto": "Mas as emas são rápidas, e se espalham em grupos pequenos.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l8",
+   "voz": "narrador",
+   "texto": "Os tiros erram, e os pássaros correm mais que o caminhão!",
+   "pausa": 0.16
+  },
+  {
+   "id": "l9",
+   "voz": "narrador",
+   "texto": "Uma metralhadora emperra, e no caminhão ninguém consegue mirar.",
+   "pausa": 0.16
+  },
+  {
+   "id": "l10",
+   "voz": "narrador",
+   "texto": "Na primeira semana, poucas emas caíram.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l11",
+   "voz": "narrador",
+   "texto": "Os soldados recuam. Depois voltam, mas as emas continuam chegando.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l12",
+   "voz": "narrador",
+   "texto": "O major conta:",
+   "pausa": 0.08
+  },
+  {
+   "id": "l12",
+   "voz": "personagem",
+   "texto": "Essas aves aguentam bala como tanques!",
+   "pausa": 0.18
+  },
+  {
+   "id": "l13",
+   "voz": "narrador",
+   "texto": "A imprensa chama de Guerra das Emas, e vira piada no mundo.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l14",
+   "voz": "narrador",
+   "texto": "Até hoje, é a prova de que a natureza venceu a artilharia, e a derrota foi dos",
+   "pausa": 0
+  }
+ ]
+}
