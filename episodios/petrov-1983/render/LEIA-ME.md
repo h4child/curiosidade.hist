@@ -1,0 +1,2 @@
+# Render em blocos (retomável)
+Blocos de 5 s em 1080x1920, 30 fps: `petrov_00.mp4` ... `petrov_10.mp4`. Para continuar de onde parou, rode `sh ambiente/setup.sh`, copie `cena/film.js`, `cena/hud.js`, `cena/timeline.json` para `episodes/petrov/` e `cena/bunker.js` para `episodes/petrov/sets/` (depois de `node tools/new-episode.mjs petrov --with sets/datacenter.js`), e rode `ambiente/chunk.sh N` só para os blocos que faltam (ele pula os existentes).
