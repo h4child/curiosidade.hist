@@ -32,5 +32,5 @@ mkdir -p voices && cd voices
 R=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 [ -f kokoro-v1.0.onnx ] || curl -sL -o kokoro-v1.0.onnx $R/kokoro-v1.0.onnx
 [ -f voices-v1.0.bin ] || curl -sL -o voices-v1.0.bin $R/voices-v1.0.bin
-cd "$WS"; cp "$HERE/gerar_voz.py" tools/gerar_voz.py
+cd "$WS"; cp "$HERE"/*.py tools/
 echo "OK. Use: export CHROME_PATH=/tmp/chrome-ns.sh; cd $WS"

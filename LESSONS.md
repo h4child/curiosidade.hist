@@ -21,7 +21,7 @@ Rodgger comparou os quatro primeiros vídeos (Petrov, Arkhipov, Apollo 13, Mince
 
 **Processo**
 - Antes de renderizar um vídeo inteiro, enviar um piloto de 8 a 12 s e esperar a aprovação do Rodgger.
-- Referência de cena no formato novo: `episodios/emus-1932/piloto/`.
+- Referência no formato novo: `modelo/`, `pecas/` e `ESTILO.md`.
 
 ---
 As lições abaixo são do formato antigo. As de legenda, bordas e render continuam úteis; as de painel e enquadramento fixo foram substituídas.

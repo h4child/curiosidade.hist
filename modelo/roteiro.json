@@ -1,0 +1,7 @@
+{
+  "vozes": { "narrador": ["pm_alex", 1.12], "personagem": ["pm_santa", 1.08], "personagem_f": ["pf_dora", 1.08] },
+  "linhas": [
+    { "id": "l1", "voz": "narrador", "texto": "Soldados com metralhadoras fogem de pássaros!", "pausa": 0.12 },
+    { "id": "l2", "voz": "personagem", "texto": "Isso vai ser fácil!", "pausa": 0 }
+  ]
+}
