@@ -1,0 +1,120 @@
+{
+ "vozes": {
+  "narrador": [
+   "pm_alex",
+   1.15
+  ],
+  "ewen": [
+   "pm_santa",
+   1.12
+  ],
+  "chefe": [
+   "pm_alex",
+   1.27
+  ]
+ },
+ "linhas": [
+  {
+   "id": "l1",
+   "voz": "narrador",
+   "texto": "Eles jogam um morto no mar, com uma maleta cheia de mentiras!",
+   "pausa": 0.12
+  },
+  {
+   "id": "l2",
+   "voz": "chefe",
+   "texto": "Ninguém vai cair nessa!",
+   "pausa": 0.2
+  },
+  {
+   "id": "l3",
+   "voz": "narrador",
+   "texto": "Londres, 1943. Os aliados vão invadir a Sicília.",
+   "pausa": 0.12
+  },
+  {
+   "id": "l4",
+   "voz": "narrador",
+   "texto": "O problema é que qualquer um olha o mapa e percebe.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l5",
+   "voz": "narrador",
+   "texto": "Então dois oficiais têm uma ideia:",
+   "pausa": 0.06
+  },
+  {
+   "id": "l5",
+   "voz": "ewen",
+   "texto": "Um morto vai contar a mentira!",
+   "pausa": 0.18
+  },
+  {
+   "id": "l6",
+   "voz": "narrador",
+   "texto": "Eles vestem o corpo de major e inventam uma vida inteira:",
+   "pausa": 0.1
+  },
+  {
+   "id": "l7",
+   "voz": "narrador",
+   "texto": "foto da noiva, cartas de amor, ingressos de teatro e até uma bronca do banco.",
+   "pausa": 0.16
+  },
+  {
+   "id": "l8",
+   "voz": "narrador",
+   "texto": "Na maleta, cartas secretas dizem que o ataque será na Grécia.",
+   "pausa": 0.16
+  },
+  {
+   "id": "l9",
+   "voz": "narrador",
+   "texto": "Um submarino solta o major perto da Espanha.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l10",
+   "voz": "narrador",
+   "texto": "De manhã, um pescador encontra o corpo.",
+   "pausa": 0.14
+  },
+  {
+   "id": "l11",
+   "voz": "narrador",
+   "texto": "Os espiões alemães abrem a carta, copiam tudo, e fecham de novo.",
+   "pausa": 0.16
+  },
+  {
+   "id": "l12",
+   "voz": "narrador",
+   "texto": "Hitler acredita, e manda tanques para a Grécia!",
+   "pausa": 0.16
+  },
+  {
+   "id": "l13",
+   "voz": "narrador",
+   "texto": "Em Londres, chega a notícia:",
+   "pausa": 0.06
+  },
+  {
+   "id": "l13",
+   "voz": "ewen",
+   "texto": "Engoliram a isca inteira!",
+   "pausa": 0.2
+  },
+  {
+   "id": "l14",
+   "voz": "narrador",
+   "texto": "Em julho, os aliados desembarcam na Sicília, e o grosso da defesa está no lugar errado.",
+   "pausa": 0.16
+  },
+  {
+   "id": "l15",
+   "voz": "narrador",
+   "texto": "O homem que nunca existiu enganou Hitler, no dia em que",
+   "pausa": 0.08
+  }
+ ]
+}

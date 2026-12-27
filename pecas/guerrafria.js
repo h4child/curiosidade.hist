@@ -13,7 +13,7 @@ import * as M from '../kit/mat.js';
 const G = M.G, V = (x, y, z) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), h = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 const add = (g, geo, mat, ...p) => { const m = G.mesh(geo, mat, ...p); g.add(m); return m; }, cyl = (a, b, H, n = 24) => new THREE.CylinderGeometry(a, b, H, n), caixa = (w, H, d, r = .02) => G.rbox(w, H, d, r);
 const brilho = (r, g, b) => new THREE.MeshBasicMaterial({ color: new THREE.Color(r, g, b) });
-const contorno = (g, k = .02) => { const m = new THREE.MeshBasicMaterial({ color: '#1d1722', side: THREE.BackSide }); m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = position + normalize(normal) * ${k.toFixed(4)};`); }; const L = []; g.traverse(o => { if (o.isMesh && !o.userData.sem && !o.isInstancedMesh && o.material.type !== 'MeshBasicMaterial') L.push(o); }); for (const o of L) o.add(new THREE.Mesh(o.geometry, m)); return g; };
+const contorno = (g, k = .02) => { const m = new THREE.MeshBasicMaterial({ color: '#1d1722', side: THREE.BackSide }); m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = position + normalize(normal) * ${k.toFixed(4)};`); }; m.customProgramCacheKey = () => 'contorno' + k; const L = []; g.traverse(o => { if (o.isMesh && !o.userData.sem && !o.isInstancedMesh && o.material.type !== 'MeshBasicMaterial') L.push(o); }); for (const o of L) o.add(new THREE.Mesh(o.geometry, m)); return g; };
 
 export function missil(ctx, { cor = '#f2efe6', faixa = '#26262c', ponta = '#c8402f' } = {}) {
   const g = new THREE.Group(), b = new THREE.Group(); g.add(b); ctx.scene.add(g);
