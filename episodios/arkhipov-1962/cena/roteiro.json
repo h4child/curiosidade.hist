@@ -116,7 +116,8 @@
    "texto": "E eles só descobrem décadas depois o que havia ali dentro.",
    "pausa": 0.16
   },
-  {
+  {"id": "cta", "voz": "narrador", "texto": "Curta, comente e siga para os próximos fatos históricos.", "pausa": 0.12},
+    {
    "id": "l15",
    "voz": "narrador",
    "texto": "O mundo escapou por pouco, naquele dia em que",

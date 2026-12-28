@@ -9,7 +9,7 @@ from sons import Mix, alarme, batida, bipe, cai, clique, coracao, explosao, fogu
 m = Mix(AQUI); T = m.T; FIM = m.D; W = lambda i: T(i) - .05
 def campainha(): return norm((seno(1180, .42) + seno(1480, .42)) * np.sign(seno(20, .42)) * .5) * cai(.42, 1.5)
 def bip(g=.08): return bipe(980, .09)
-cortes = [6, 11, 15, 19, 22, 25, 31, 37, 43, 52, 55, 63, 71, 75, 78, 82, 85, 90, 94, 101, 107, 114, 121]
+cortes = [6, 11, 15, 19, 22, 25, 31, 37, 43, 52, 55, 63, 71, 75, 78, 82, 85, 90, 94, 101, 107, 114, 123, 130]
 for c in cortes: m.add(zunido(.3), W(c) - .15, .14)
 # mísseis no céu, sirene no bunker
 m.fundo(foguete, 0, W(6), .30); m.add(zunido(1.2, 120, 900), .7, .35, .4)
@@ -30,7 +30,8 @@ m.fundo(vento, W(85), W(90), .06); m.add(pop(), T(85) + .78, .3, .3); m.add(bati
 # sol, satélite de óculos
 m.add(subida(T(93) - W(90)), W(90), .16); m.add(norm(sum(seno(f, 1.4) for f in (523, 659, 784))) * cai(1.4, 2.2), T(93), .16); m.varios(bip, W(94), T(99), 9, .07, .07); m.add(pop(), T(99) + .1, .3); m.add(metal(1200, .6), T(100), .16)
 # bronca, diário, chá ao amanhecer, volta ao começo
-m.fundo(vento, W(101), W(114), .05); m.add(batida(), T(105) - .05, .42); m.add(batida(), W(107) + .2, .4); [m.add(batida(), T(109) + .224 * i, .22) for i in range(int((T(113) - T(109)) / .224))]
-m.fundo(vento, W(114), W(121), .06); m.add(clique(), T(116), .2)
-m.fundo(foguete, W(121), FIM, .30)
-m.musica(bpm=132, tom=87, riff=(0, 0, 3, 0, 7, 5, 3, 2), calmos=[(W(15), W(25)), (W(52), W(71)), (W(78), W(90)), (W(114), W(121))]); m.fecha()
+m.fundo(vento, W(101), W(123), .05); m.add(batida(), T(105) - .05, .42); m.add(batida(), W(107) + .2, .4); [m.add(batida(), T(109) + .224 * i, .22) for i in range(int((T(113) - T(109)) / .224))]
+m.fundo(vento, W(123), W(130), .06); m.add(clique(), T(125), .2)
+m.fundo(foguete, W(130), FIM, .30)
+[m.add(pop(), T(i), .34, p) for i, p in ((114, -.4), (115, 0), (117, .4))]
+m.musica(bpm=132, tom=87, riff=(0, 0, 3, 0, 7, 5, 3, 2), calmos=[(W(15), W(25)), (W(52), W(71)), (W(78), W(90)), (W(123), W(130))]); m.fecha()

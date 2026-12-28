@@ -114,7 +114,8 @@
    "texto": "Até que três paraquedas se abrem.",
    "pausa": 0.16
   },
-  {
+  {"id": "cta", "voz": "narrador", "texto": "Curta, comente e siga para os próximos fatos históricos.", "pausa": 0.12},
+    {
    "id": "l15",
    "voz": "narrador",
    "texto": "Quando rirem da sua gambiarra, lembre do dia em que",

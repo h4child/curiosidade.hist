@@ -13,7 +13,7 @@ def respira(s=1.1): return norm(ruido(s, 500, 2600) * np.sin(np.pi * tempo(s) / 
 def plastico(s=.4): return norm(ruido(s, 2500, 9000) * (np.random.default_rng(5).random(int(s * 48000)) > .9) * cai(s, 5))
 def chiado(s): return ruido(s, 900, 5200)
 def tecla(): return norm(ruido(.05, 1200, 6000) * cai(.05, 90))
-cortes = (6, 13, 17, 23, 30, 37, 41, 48, 55, 63, 67, 73, 81, 86, 92, 100, 106, 114, 119, 121, 124, 131, 136, 142, 147, 150)
+cortes = (6, 13, 17, 23, 30, 37, 41, 48, 55, 63, 67, 73, 81, 86, 92, 100, 106, 114, 119, 121, 124, 131, 136, 142, 151, 156, 159)
 for c in cortes: m.add(zunido(.3), W(c) - .15, .13)
 # cabine: alarme, ventilador, fita
 for a, b, g in ((0, 17, .045), (37, 48, .05), (66, 81, .035), (114, 121, .035)): m.fundo(alarme, 0 if a == 0 else W(a), W(b), g)
@@ -35,7 +35,8 @@ m.add(quindar(), W(106), .08); m.add(quindar(2475), W(114) - .2, .08); m.fundo(c
 m.add(norm(sum(seno(f, 1.2) for f in (523, 659, 784))) * cai(1.2, 2.2), T(123), .18)
 # reentrada, silêncio, paraquedas, mar, volta ao começo
 m.fundo(foguete, W(124), W(131), .34); m.fundo(chiado, W(131), T(135) + .3, .05); [m.add(coracao(), W(131) + .55 * i, .42) for i in range(3)]
-[m.add(batida(), T(138) + .32 * i, .45, -.5 + .5 * i) for i in range(3)]; [m.add(zunido(.5, 200, 1500), T(138) - .1 + .32 * i, .35) for i in range(3)]; m.fundo(vento, W(136), W(142), .09); m.add(explosao(1.3), T(141) + .35, .32); m.add(norm(ruido(1.2, 400, 6000) * cai(1.2, 2)), T(141) + .35, .4)
-m.fundo(mar, T(141) + .1, W(147), .16); m.add(norm(sum(seno(f, 1.6) for f in (523, 659, 784, 1046))) * cai(1.6, 1.8), W(142), .12); m.fundo(lambda s: sala(s, 44), W(147), W(150), .09)
-m.fundo(alarme, W(150), FIM, .045); m.fundo(sala, W(150), FIM, .06)
-m.musica(bpm=128, tom=98, riff=(0, 0, 7, 0, 5, 3, 0, 3), calmos=[(W(17), W(30)), (W(55), W(63)), (W(106), W(114)), (W(131), W(136)), (W(147), W(150))]); m.fecha()
+[m.add(batida(), T(138) + .32 * i, .45, -.5 + .5 * i) for i in range(3)]; [m.add(zunido(.5, 200, 1500), T(138) - .1 + .32 * i, .35) for i in range(3)]; m.fundo(vento, W(136), W(151), .09); m.add(explosao(1.3), T(141) + .35, .32); m.add(norm(ruido(1.2, 400, 6000) * cai(1.2, 2)), T(141) + .35, .4)
+m.fundo(mar, T(141) + .1, W(156), .16); m.add(norm(sum(seno(f, 1.6) for f in (523, 659, 784, 1046))) * cai(1.6, 1.8), W(151), .12); m.fundo(lambda s: sala(s, 44), W(156), W(159), .09)
+m.fundo(alarme, W(159), FIM, .045); m.fundo(sala, W(159), FIM, .06)
+[m.add(pop(), T(i), .34, p) for i, p in ((142, -.4), (143, 0), (145, .4))]
+m.musica(bpm=128, tom=98, riff=(0, 0, 7, 0, 5, 3, 0, 3), calmos=[(W(17), W(30)), (W(55), W(63)), (W(106), W(114)), (W(131), W(136)), (W(156), W(159))]); m.fecha()

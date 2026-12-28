@@ -14,9 +14,9 @@ def foto(): return np.r_[norm(ruido(.05, 1500, 9000) * cai(.05, 60)), np.zeros(1
 def telegrafo(): return bipe(820, .05)
 def gaivota(): q = tempo(.35); return np.sin(2 * np.pi * (1500 * q - 900 * q * q)) * np.sin(np.pi * q / .35) ** .5
 def bolha(): q = tempo(.08); return np.sin(2 * np.pi * (380 * q + 2500 * q * q)) * cai(.08, 30)
-cortes = (6, 12, 16, 24, 28, 35, 41, 47, 53, 58, 67, 73, 79, 84, 88, 92, 96, 99, 104, 111, 115, 119, 124, 128, 132, 135, 140, 144, 151)
+cortes = (6, 12, 16, 24, 28, 35, 41, 47, 53, 58, 67, 73, 79, 84, 88, 92, 96, 99, 104, 111, 115, 119, 124, 128, 132, 135, 140, 144, 153, 160)
 for c in cortes: m.add(zunido(.3), W(c) - .15, .13)
-for a, b in ((0, W(12)), (W(84), W(88)), (W(151), FIM)): m.fundo(mar, a, b, .17); m.fundo(vento, a, b, .06)
+for a, b in ((0, W(12)), (W(84), W(88)), (W(160), FIM)): m.fundo(mar, a, b, .17); m.fundo(vento, a, b, .06)
 m.add(zunido(.6, 200, 1400), .55, .3); m.add(splash(), .1 + .75 + .62, .55); m.add(metal(800, .4), .3, .12)
 # Londres
 for a, b in ((12, 79), (119, 128)): m.fundo(lambda s: sala(s, 90), W(a), W(b), .035)
@@ -36,6 +36,7 @@ m.add(papel(.3), W(111) + .1, .25); m.add(batida(), T(113) - .05, .5)
 m.fundo(motor, W(115), W(119), .22); [m.add(metal(190, .25), W(115) + .11 * i, .07, (-1) ** i * .3) for i in range(12)]
 m.varios(passo, W(119), T(121), 9, .16, .16); m.varios(telegrafo, W(119), W(124), 9, .05, .06); m.add(norm(sum(seno(f, 1.3) for f in (523, 659, 784))) * cai(1.3, 2.2), T(124), .16); [m.add(batida(), T(124) + .449 * i, .3) for i in range(3)]
 m.fundo(mar, W(128), W(135), .17); m.fundo(motor, W(128), W(132), .10); m.add(metal(120, 1.0), W(132) + .2, .35); m.add(batida(), W(132) + .22, .5); m.varios(passo, W(132) + .3, W(135), 14, .16, .16); [m.add(explosao(1.4), t, .20, p) for t, p in ((T(130), -.6), (T(133), .6))]
-m.fundo(vento, W(135), W(151), .06); m.add(pop(), T(137) + .1, .35); [m.add(gaivota(), W(140) + .5 + .5 * i, .08) for i in range(2)]
-m.add(norm(sum(seno(f, 3.5) for f in (262, 330, 392))) * cai(3.5, .9), W(144), .11); [m.add(batida(), T(147), .2)]
-m.musica(bpm=124, tom=92, riff=(0, 0, 3, 5, 0, 7, 5, 3), calmos=[(W(53), W(73)), (W(88), W(92)), (W(99), W(111)), (W(140), W(151))]); m.fecha()
+m.fundo(vento, W(135), W(160), .06); m.add(pop(), T(137) + .1, .35); [m.add(gaivota(), W(140) + .5 + .5 * i, .08) for i in range(2)]
+m.add(norm(sum(seno(f, 3.5) for f in (262, 330, 392))) * cai(3.5, .9), W(153), .11); [m.add(batida(), T(156), .2)]
+[m.add(pop(), T(i), .34, p) for i, p in ((144, -.4), (145, 0), (147, .4))]
+m.musica(bpm=124, tom=92, riff=(0, 0, 3, 5, 0, 7, 5, 3), calmos=[(W(53), W(73)), (W(88), W(92)), (W(99), W(111)), (W(140), W(160))]); m.fecha()

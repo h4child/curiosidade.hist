@@ -104,7 +104,8 @@
    "texto": "E o prêmio dele? Uma bronca, por não ter anotado tudo no diário.",
    "pausa": 0.16
   },
-  {
+  {"id": "cta", "voz": "narrador", "texto": "Curta, comente e siga para os próximos fatos históricos.", "pausa": 0.12},
+    {
    "id": "l13",
    "voz": "narrador",
    "texto": "Você só está vendo este vídeo porque, naquela noite,",
