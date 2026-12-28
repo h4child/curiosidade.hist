@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>Curiosidade.hist: a interrogação</title>
+<defs>
+<radialGradient id="pele" cx=".4" cy=".32" r=".75"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#D3CDE6"/></radialGradient>
+<linearGradient id="chapeu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D5BB8"/><stop offset="1" stop-color="#1F2F73"/></linearGradient>
+<linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#F2A516"/></linearGradient>
+<radialGradient id="lente" cx=".35" cy=".3" r=".8"><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#A9DDF7"/></radialGradient>
+</defs>
+<rect width="1024" height="1024" fill="#C62A24"/>
+<path d="M512 512L1712 512L1682 779ZM512 512L1593 1033L1450 1260ZM512 512L1260 1450L1033 1593ZM512 512L779 1682L512 1712ZM512 512L245 1682L-9 1593ZM512 512L-236 1450L-426 1260ZM512 512L-569 1033L-658 779ZM512 512L-688 512L-658 245ZM512 512L-569 -9L-426 -236ZM512 512L-236 -426L-9 -569ZM512 512L245 -658L512 -688ZM512 512L779 -658L1033 -569ZM512 512L1260 -426L1450 -236ZM512 512L1593 -9L1682 245Z" fill="#D93A30"/><g transform="translate(52 62) scale(.88)"><path d="M318 372C318 214 408 140 520 140C640 140 722 218 722 322C722 420 660 456 598 500C552 532 536 556 536 596" fill="none" stroke="#17141F" stroke-width="204" stroke-linecap="butt"/><path d="M241 377H395M459 601H613" stroke="#17141F" stroke-width="50" stroke-linecap="round"/><path d="M318 372C318 214 408 140 520 140C640 140 722 218 722 322C722 420 660 456 598 500C552 532 536 556 536 596" fill="none" stroke="#FFC61A" stroke-width="146"/><path d="M360 300C382 226 440 184 512 182" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="22" stroke-linecap="round"/><g transform="translate(536 802)"><circle r="160" fill="url(#pele)" stroke="#17141F" stroke-width="30"/><circle cx="-68" cy="-22" r="50" fill="#fff" stroke="#17141F" stroke-width="16"/><circle cx="-64" cy="-42" r="23" fill="#17141F"/><circle cx="68" cy="-22" r="50" fill="#fff" stroke="#17141F" stroke-width="16"/><circle cx="72" cy="-42" r="23" fill="#17141F"/><ellipse cy="78" rx="30" ry="34" fill="#7A1420" stroke="#17141F" stroke-width="16"/></g></g>
+</svg>

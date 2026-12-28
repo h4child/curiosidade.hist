@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>Curiosidade.hist: o curioso, versão para tamanho pequeno</title>
+<defs>
+<radialGradient id="pele" cx=".4" cy=".32" r=".75"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#D3CDE6"/></radialGradient>
+<linearGradient id="chapeu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D5BB8"/><stop offset="1" stop-color="#1F2F73"/></linearGradient>
+<linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#F2A516"/></linearGradient>
+<radialGradient id="lente" cx=".35" cy=".3" r=".8"><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#A9DDF7"/></radialGradient>
+</defs>
+<rect width="1024" height="1024" fill="#FFC61A"/>
+<g transform="translate(494 612) scale(1.1)"><g transform="rotate(-5)"><circle r="270" fill="url(#pele)" stroke="#17141F" stroke-width="34"/><circle cx="-118" cy="-10" r="54" fill="#fff" stroke="#17141F" stroke-width="20"/><circle cx="-102" cy="-6" r="26" fill="#17141F"/><path d="M-190 -72L-62 -62" stroke="#17141F" stroke-width="34" stroke-linecap="round"/><path d="M-104 138Q-40 186 34 150" fill="none" stroke="#17141F" stroke-width="32" stroke-linecap="round"/><g transform="translate(0 -168)"><path d="M-345 40C-300 -20 -255 -70 -205 -140C-140 -232 -60 -262 0 -262C60 -262 140 -232 205 -140C255 -70 300 -20 345 40C362 72 330 92 296 80C200 44 100 30 0 30C-100 30 -200 44 -296 80C-330 92 -362 72 -345 40Z" fill="url(#chapeu)" stroke="#17141F" stroke-width="34" stroke-linejoin="round"/><circle cy="-118" r="70" fill="#E8362E" stroke="#17141F" stroke-width="24"/><circle cy="-118" r="35" fill="#FFD23C"/></g></g><g transform="translate(118 6)"><path d="M96 122L190 262" stroke="#17141F" stroke-width="88" stroke-linecap="round"/><path d="M104 134L190 262" stroke="#B4622B" stroke-width="40" stroke-linecap="round"/><circle r="146" fill="none" stroke="#17141F" stroke-width="72"/><circle r="146" fill="url(#lente)" stroke="url(#ouro)" stroke-width="30"/><circle r="126" fill="none" stroke="#17141F" stroke-width="10"/><circle cx="-14" cy="6" r="66" fill="#17141F"/><circle cx="-38" cy="-20" r="22" fill="#fff"/></g></g>
+</svg>
