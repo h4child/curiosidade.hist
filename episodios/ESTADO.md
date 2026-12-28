@@ -3,7 +3,7 @@
 | Episódio | Cena, roteiro e som | Vídeo final |
 |---|---|---|
 | emus-1932 | prontos | pronto: `emus_1932_reels.mp4` |
-| petrov-1983 | prontos | falta renderizar; o mp4 na pasta é do formato antigo |
+| petrov-1983 | prontos | pronto: `petrov_1983_reels.mp4` |
 | arkhipov-1962 | prontos | falta renderizar; o mp4 na pasta é do formato antigo |
 | apollo13-1970 | prontos | falta renderizar; o mp4 na pasta é do formato antigo |
 | mincemeat-1943 | prontos | falta renderizar; o mp4 na pasta é do formato antigo |
