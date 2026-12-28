@@ -12,5 +12,5 @@
 | "A natureza venceu a artilharia" | Opinião bem-humorada: na segunda tentativa os soldados mataram mais aves, mas o problema continuou | Wikipedia |
 
 ## Publicação
-**Legenda:** Soldados, duas metralhadoras e milhares de emas. Adivinha quem ganhou? 🪶 Austrália, 1932. Você sabia dessa?
+**Legenda:** Soldados, duas metralhadoras e milhares de emas. Adivinha quem ganhou? 🪶 Austrália, 1932. Você sabia dessa? Curta, comente e siga para os próximos fatos históricos.
 **Hashtags:** #historia #curiosidadeshistoricas #guerradasemas #australia #animais #vocesabia #reels

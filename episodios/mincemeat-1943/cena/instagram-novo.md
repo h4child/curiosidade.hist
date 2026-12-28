@@ -14,5 +14,5 @@
 | "Ninguém vai cair nessa!" | **Dramatização** | |
 
 ## Publicação
-**Legenda:** Um morto, uma maleta e uma mentira enganaram Hitler. 🌊 Londres, 1943. Você teria caído nessa?
+**Legenda:** Um morto, uma maleta e uma mentira enganaram Hitler. 🌊 Londres, 1943. Você teria caído nessa? Curta, comente e siga para os próximos fatos históricos.
 **Hashtags:** #historia #segundaguerra #operacaomincemeat #curiosidadeshistoricas #espionagem #vocesabia #reels

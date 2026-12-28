@@ -17,6 +17,10 @@ Rodgger comparou os quatro primeiros vídeos (Petrov, Arkhipov, Apollo 13, Mince
 - Explicação técnica com corte, raio X ou o próprio objeto se abrindo, nunca com texto em painel.
 - Uma piada visual que atravessa planos (no piloto, a ema rouba o chapéu do major e passa a usá-lo).
 - Fala entre aspas com voz diferente do narrador e boca sincronizada.
+- **Pedir para curtir, comentar e seguir** (Rodgger, 28/12/2026, vale sobre a regra v2.1 que proibia). Uma frase curta falada perto do fim, com cerca de 3 s, convidando a seguir para os próximos fatos históricos. Exemplo: "Curta, comente e siga para os próximos fatos históricos."
+  - Ela entra depois do desfecho e **antes** da última frase, para que a última frase continue emendando na primeira (loop).
+  - Tem cena própria com ação e um personagem da história fazendo o pedido. Nada de painel ou tela parada.
+  - O mesmo pedido vai na legenda do Instagram.
 - Medida de controle: a diferença média entre quadros dos exemplos tem mediana de 6,6 a 10,8; os vídeos antigos ficaram em 3,4 a 7,8, com 21% a 46% de quadros quase parados (exemplos: 3% a 14%).
 
 **Processo**

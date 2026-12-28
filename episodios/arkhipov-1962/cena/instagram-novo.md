@@ -12,5 +12,5 @@
 | Os americanos só souberam do torpedo décadas depois | Fato | National Geographic |
 
 ## Publicação
-**Legenda:** Dois oficiais disseram sim. Um disse não. 🌊 Em 1962, dentro de um submarino, o mundo escapou por pouco. Você teria dito não?
+**Legenda:** Dois oficiais disseram sim. Um disse não. 🌊 Em 1962, dentro de um submarino, o mundo escapou por pouco. Você teria dito não? Curta, comente e siga para os próximos fatos históricos.
 **Hashtags:** #historia #curiosidadeshistoricas #guerrafria #crisedosmisseis #submarino #vocesabia #reels

@@ -12,5 +12,5 @@
 | "Isso nunca vai funcionar!" e a ordem do chefe | **Dramatização** | |
 
 ## Publicação
-**Legenda:** Um filtro quadrado num buraco redondo. Com fita adesiva. 🚀 Em 1970, a gambiarra salvou três vidas. Qual foi a sua melhor gambiarra?
+**Legenda:** Um filtro quadrado num buraco redondo. Com fita adesiva. 🚀 Em 1970, a gambiarra salvou três vidas. Qual foi a sua melhor gambiarra? Curta, comente e siga para os próximos fatos históricos.
 **Hashtags:** #apollo13 #historia #curiosidadeshistoricas #nasa #espaco #engenharia #vocesabia #reels

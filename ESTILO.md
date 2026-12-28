@@ -14,7 +14,7 @@
 
 ## Passo a passo
 1. `sh ambiente/setup.sh` monta o ambiente em `/work/sv` (a skill licenciada fica fora deste repositório).
-2. Escreva `episodios/<nome>/cena/roteiro.json` (modelo em `modelo/roteiro.json`).
+2. Escreva `episodios/<nome>/cena/roteiro.json` (modelo em `modelo/roteiro.json`). Perto do fim, antes da frase que emenda no começo, inclua o pedido de curtir, comentar e seguir (ver `LESSONS.md`).
 3. `sh ambiente/novo_episodio.sh <nome>`, depois `python3 tools/voz.py episodes/<nome>/roteiro.json` na raiz do ambiente. A voz define o tempo de tudo.
 4. Escreva `film.js` (um plano por lugar, com `pecas/planos.js`) e `som.py` (com `ambiente/sons.py`).
 5. Veja quadros soltos: `node tools/render.mjs episodes/<nome>/index.html --q "s=.4" --stills "0,2,4" --dir qc/x`.

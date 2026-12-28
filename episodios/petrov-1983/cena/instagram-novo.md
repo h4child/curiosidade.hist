@@ -14,5 +14,5 @@
 | "A resposta pode ser o fim do mundo" | Risco possível, não certeza: outras pessoas ainda decidiriam | |
 
 ## Publicação
-**Legenda:** Cinco mísseis na tela. Um homem disse: é alarme falso. ☢️ Em 1983, ele acertou. Você teria coragem?
+**Legenda:** Cinco mísseis na tela. Um homem disse: é alarme falso. ☢️ Em 1983, ele acertou. Você teria coragem? Curta, comente e siga para os próximos fatos históricos.
 **Hashtags:** #historia #curiosidadeshistoricas #guerrafria #stanislavpetrov #uniaosovietica #vocesabia #reels
