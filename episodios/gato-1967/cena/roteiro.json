@@ -1,0 +1,24 @@
+{
+ "vozes": { "narrador": ["pm_alex", 1.14], "agente": ["pm_santa", 1.12], "gato": ["pf_dora", 1.12] },
+ "linhas": [
+  { "id": "l1", "voz": "narrador", "texto": "A CIA gastou milhões de dólares para transformar um gato em espião!", "fala": "A cía gastou milhões de dólares para transformar um gato em espião!", "pausa": 0.12 },
+  { "id": "l2", "voz": "narrador", "texto": "E o espião largava o trabalho toda vez que sentia fome.", "pausa": 0.18 },
+  { "id": "l3", "voz": "narrador", "texto": "Estados Unidos, anos sessenta. Em plena Guerra Fria, a CIA quer ouvir as conversas secretas dos soviéticos.", "fala": "Estados Unidos, anos sessenta. Em plena Guerra Fria, a cía quer ouvir as conversas secretas dos soviéticos.", "pausa": 0.12 },
+  { "id": "l4", "voz": "narrador", "texto": "E quem vai desconfiar de um gatinho?", "pausa": 0.16 },
+  { "id": "l5", "voz": "narrador", "texto": "Um veterinário coloca um microfone no ouvido, um transmissor na base do crânio, e esconde a antena no pelo, até o rabo.", "pausa": 0.14 },
+  { "id": "l6", "voz": "narrador", "texto": "Nome do projeto: Gatinho Acústico. É sério!", "pausa": 0.16 },
+  { "id": "l7", "voz": "narrador", "texto": "Só tinha um problema: ele era um gato.", "pausa": 0.12 },
+  { "id": "l8", "voz": "agente", "texto": "Agente, volte já aqui!", "pausa": 0.08 },
+  { "id": "l8", "voz": "gato", "texto": "Estou no meu horário de almoço!", "pausa": 0.14 },
+  { "id": "l9", "voz": "narrador", "texto": "Com fome, ou entediado, ele simplesmente ia embora.", "pausa": 0.16 },
+  { "id": "l10", "voz": "narrador", "texto": "Depois de anos de treino, chega a primeira missão: ouvir dois homens num parque, em Washington.", "fala": "Depois de anos de treino, chega a primeira missão: ouvir dois homens num parque, em Uóshinton.", "pausa": 0.12 },
+  { "id": "l11", "voz": "narrador", "texto": "A van abre a porta, o gato sai, e...", "fala": "A van abre a porta, o gato sai, e", "pausa": 0.95 },
+  { "id": "l12", "voz": "narrador", "texto": "Um ex-funcionário da CIA contou que um táxi atropelou o espião na hora.", "fala": "Um ex funcionário da cía contou que um táxi atropelou o espião na hora.", "pausa": 0.14 },
+  { "id": "l13", "voz": "narrador", "texto": "Mas um ex-chefe da área técnica desmentiu: tiraram os aparelhos, e o gato viveu feliz por muitos anos.", "fala": "Mas um ex chefe da área técnica desmentiu: tiraram os aparelhos, e o gato viveu feliz por muitos anos.", "pausa": 0.16 },
+  { "id": "l14", "voz": "narrador", "texto": "Em 1967, o projeto foi cancelado. E o relatório comemorou uma notável conquista científica:", "fala": "Em mil novecentos e sessenta e sete, o projeto foi cancelado. E o relatório comemorou uma notável conquista científica:", "pausa": 0.08 },
+  { "id": "l14", "voz": "narrador", "texto": "gatos podem ser treinados para andar distâncias curtas.", "pausa": 0.1 },
+  { "id": "l15", "voz": "agente", "texto": "Ele deu três passos!", "pausa": 0.2 },
+  { "id": "l16", "voz": "narrador", "texto": "Curta, comente e siga para os próximos fatos históricos.", "pausa": 0.16 },
+  { "id": "l17", "voz": "narrador", "texto": "Porque, para vencer a Guerra Fria,", "pausa": 0.03 }
+ ]
+}
