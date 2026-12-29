@@ -1,0 +1,7 @@
+# Vídeos publicados no Instagram (@curiosidade.hist)
+
+Atualizar esta lista a cada publicação. Antes de publicar, conferir aqui se o vídeo já saiu. Datas em UTC.
+
+| Data | Episódio | Media id | Link |
+|---|---|---|---|
+| 2026-12-28 | emus-1932 (Guerra das Emas) | 18135226765897844 | https://www.instagram.com/reel/DhgI4L1uyAh/ |
