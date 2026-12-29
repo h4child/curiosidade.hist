@@ -62,4 +62,4 @@ for k, t in enumerate((C(189) + .05, C(190) + .1)): m.add(tiro(), t, .6); m.add(
 m.add(viva(1.4), C(191), .2); m.add(viva(1.3), C(195), .22); m.varios(clique, C(191), C(200), 24, .08, .13)
 for i, lado in ((200, -.4), (201, 0), (203, .4)): m.add(pop(), T(i), .36, lado)
 m.add(macaco(4), C(204), .12); m.add(viva(1.0), C(206), .1)
-m.musica(bpm=132, tom=104, riff=(0, 0, 3, 5, 7, 5, 3, 0), calmos=[(C(47), C(56)), (C(92), C(118)), (C(138), C(155)), (C(170), C(178))], g=.8); m.fecha(g_fx=.86, g_mus=.34)
+m.musica(bpm=132, tom=104, riff=(0, 0, 3, 5, 7, 5, 3, 0), calmos=[(C(47), C(56)), (C(92), C(118)), (C(138), C(155)), (C(170), C(178))], g=.8); m.fecha(g_fx=.95, g_mus=.4)
