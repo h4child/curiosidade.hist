@@ -11,3 +11,5 @@ O vídeo das emas foi feito antes da regra de pedir para curtir, comentar e segu
 `tregua-1914` (a Trégua de Natal de 1914) também está pronto. Peças: `pecas/tregua.js`. Não publicado no Instagram.
 
 `porco-1859` (a Guerra do Porco, ilha San Juan) também está pronto. Peças: `pecas/porco.js`. Não publicado no Instagram.
+
+`wow-1977` (o Sinal Wow!, Ohio) também está pronto. Peças: `pecas/wow.js`. Não publicado no Instagram.

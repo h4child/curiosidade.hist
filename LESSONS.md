@@ -68,3 +68,7 @@ As lições abaixo são do formato antigo. As de legenda, bordas e render contin
 - Ainda falha: título do gancho se sobrepõe ao painel nos primeiros quadros; legenda cobre o painel em alguns planos; selo "FUNCIONOU!" colide com o texto "CO2" do painel; painel cortado em dois closes.
 - **Regras novas:** título/selos num bloco só, fora da área do painel (ou painel desce quando há título); legenda sempre abaixo do painel (y >= 62%); closes de painel com margem de 8% nas bordas; conferir uma folha de quadros (a cada ~4 s) antes de enviar o render completo.
 - Render em mb=3/mbmax=6: ~11-12 s/quadro, 3 blocos em paralelo, ~3 h para 51 s.
+
+## Sinal Wow! (1977)
+- Um pedaço do render pode sair corrompido ("Error writing trailer") e o `render.sh` o aceita: conferir se o vídeo final tem `duração x 30` quadros; se faltar, apagar os pedaços sem 36 quadros e rodar de novo.
+- O rosto do ET fica em +X: com a câmera em +z, usar `yaw: +N`.
