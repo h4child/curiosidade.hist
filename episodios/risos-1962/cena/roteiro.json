@@ -1,0 +1,23 @@
+{
+ "vozes": { "narrador": ["pm_alex", 1.14], "medico": ["pm_santa", 1.1], "professora": ["pf_dora", 1.12] },
+ "linhas": [
+  { "id": "l1", "voz": "narrador", "texto": "Uma crise de riso fechou esta escola!", "pausa": 0.12 },
+  { "id": "l2", "voz": "narrador", "texto": "E o riso não parou nela.", "pausa": 0.18 },
+  { "id": "l3", "voz": "narrador", "texto": "Tanganica, hoje Tanzânia, janeiro de 1962. Num internato de meninas, três alunas começam a rir.", "fala": "Tanganíca, hoje Tanzânia, janeiro de mil novecentos e sessenta e dois. Num internato de meninas, três alunas começam a rir.", "pausa": 0.1 },
+  { "id": "l4", "voz": "professora", "texto": "Qual é a graça?", "pausa": 0.12 },
+  { "id": "l4", "voz": "narrador", "texto": "Ninguém sabe. E ninguém consegue parar.", "pausa": 0.16 },
+  { "id": "l5", "voz": "narrador", "texto": "O riso pula de uma para outra, como um vírus. De 159 alunas, 95 são atingidas!", "fala": "O riso pula de uma para outra, como um vírus. De cento e cinquenta e nove alunas, noventa e cinco são atingidas!", "pausa": 0.16 },
+  { "id": "l6", "voz": "narrador", "texto": "Elas riem, choram, e riem de novo. As crises vão e voltam, em alguns casos, por dezesseis dias!", "pausa": 0.16 },
+  { "id": "l7", "voz": "narrador", "texto": "O mais estranho: nenhum professor pega.", "pausa": 0.16 },
+  { "id": "l8", "voz": "narrador", "texto": "Os médicos suspeitam de veneno. Examinam o sangue, a água, a farinha de milho. E encontram...", "pausa": 0.12 },
+  { "id": "l8", "voz": "medico", "texto": "Nada!", "pausa": 0.16 },
+  { "id": "l9", "voz": "narrador", "texto": "Em março, a escola fecha e manda as meninas para casa. Péssima ideia!", "pausa": 0.14 },
+  { "id": "l10", "voz": "narrador", "texto": "O riso viaja junto. Numa aldeia, mais de duzentas pessoas começam a rir!", "pausa": 0.16 },
+  { "id": "l11", "voz": "narrador", "texto": "Em maio, a escola reabre. Mais cinquenta e sete alunas têm crises. Fecha de novo!", "pausa": 0.16 },
+  { "id": "l12", "voz": "narrador", "texto": "No total, catorze escolas fecharam, e cerca de mil pessoas foram atingidas.", "pausa": 0.18 },
+  { "id": "l13", "voz": "narrador", "texto": "A explicação? Não era piada. Era estresse coletivo. Escola rígida, cobrança, um país recém-independente. A pressão foi subindo, até escapar em forma de riso.", "pausa": 0.18 },
+  { "id": "l14", "voz": "narrador", "texto": "Ninguém morreu. E, um dia, o riso sumiu sozinho.", "pausa": 0.16 },
+  { "id": "l15", "voz": "narrador", "texto": "Curta, comente e siga para os próximos fatos históricos.", "pausa": 0.16 },
+  { "id": "l16", "voz": "narrador", "texto": "E foi assim que,", "pausa": 0 }
+ ]
+}
