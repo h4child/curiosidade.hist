@@ -27,6 +27,13 @@ Rodgger comparou os quatro primeiros vídeos (Petrov, Arkhipov, Apollo 13, Mince
 - Antes de renderizar um vídeo inteiro, enviar um piloto de 8 a 12 s e esperar a aprovação do Rodgger.
 - Referência no formato novo: `modelo/`, `pecas/` e `ESTILO.md`.
 
+## Baleia explosiva 1970 -> próximo vídeo
+- `A.armsUp(1)` deixa os braços abaixados (1 é o fim do gesto) e `A.armsUp(.5)` esconde as mãos atrás da cabeça. **Regra:** para comemorar, usar o gesto `alto(t)` do `film.js` da baleia.
+- Asfalto e mar piscavam ou sumiam sobre o chão. **Regra:** chão grande com `PlaneGeometry(14000, 14000, 140, 140)`; mar subindo um pouco com a distância.
+- Quadro vertical é estreito: a 10 m da câmera cabem só uns 6 m de largura. Veículo mais personagem pede câmera a 13 a 15 m, ou ângulo inclinado.
+- Texto em placas: carregar a fonte antes de desenhar (ver `Placa` em `pecas/baleia.js`) e não jogar confete na frente.
+- Sangue nunca aparece: gordura rosa de desenho, em blocos arredondados.
+
 ---
 As lições abaixo são do formato antigo. As de legenda, bordas e render continuam úteis; as de painel e enquadramento fixo foram substituídas.
 

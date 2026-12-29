@@ -1,0 +1,24 @@
+{
+ "vozes": { "narrador": ["pm_alex", 1.14], "veterano": ["pm_santa", 1.1], "mulher": ["pf_dora", 1.12] },
+ "linhas": [
+  { "id": "l1", "voz": "narrador", "texto": "O governo explodiu uma baleia com meia tonelada de dinamite!", "pausa": 0.12 },
+  { "id": "l2", "voz": "narrador", "texto": "E aí, começou a chover baleia.", "pausa": 0.18 },
+  { "id": "l3", "voz": "narrador", "texto": "Oregon, Estados Unidos, 1970. Uma baleia morta, de oito toneladas, encalha na praia. E o cheiro é insuportável.", "fala": "Óregon, Estados Unidos, mil novecentos e setenta. Uma baleia morta, de oito toneladas, encalha na praia. E o cheiro é insuportável.", "pausa": 0.14 },
+  { "id": "l4", "voz": "narrador", "texto": "Quem vai resolver? O departamento de estradas!", "pausa": 0.14 },
+  { "id": "l5", "voz": "narrador", "texto": "O plano: explodir tudo, e deixar as gaivotas comerem os pedacinhos.", "pausa": 0.14 },
+  { "id": "l6", "voz": "narrador", "texto": "Eles colocam vinte caixas de dinamite embaixo dela.", "pausa": 0.12 },
+  { "id": "l7", "voz": "narrador", "texto": "Um veterano, treinado em explosivos, avisa:", "pausa": 0.06 },
+  { "id": "l7", "voz": "veterano", "texto": "Essa quantidade está errada!", "pausa": 0.1 },
+  { "id": "l7", "voz": "narrador", "texto": "Ninguém escuta.", "pausa": 0.16 },
+  { "id": "l8", "voz": "narrador", "texto": "O público se afasta quatrocentos metros. E então...", "pausa": 1.0 },
+  { "id": "l9", "voz": "narrador", "texto": "Areia e baleia sobem a trinta metros de altura! O povo ri e aplaude, até alguém perceber:", "pausa": 0.06 },
+  { "id": "l9", "voz": "mulher", "texto": "Lá vêm pedaços de baleia!", "pausa": 0.2 },
+  { "id": "l10", "voz": "narrador", "texto": "Chove gordura por toda parte. E um pedaço gigante esmaga um carro novinho.", "pausa": 0.16 },
+  { "id": "l11", "voz": "narrador", "texto": "O dono do carro? O mesmo veterano que tinha avisado!", "pausa": 0.14 },
+  { "id": "l12", "voz": "narrador", "texto": "Ele comprou o carro numa promoção chamada: um negócio do tamanho de uma baleia.", "pausa": 0.16 },
+  { "id": "l13", "voz": "narrador", "texto": "As gaivotas? Sumiram com o barulho. E o que sobrou da baleia, tiveram que enterrar.", "pausa": 0.16 },
+  { "id": "l14", "voz": "narrador", "texto": "Ninguém se feriu. E em 2020, a cidade ganhou o Parque Memorial da Baleia Explosiva.", "fala": "Ninguém se feriu. E em dois mil e vinte, a cidade ganhou o Parque Memorial da Baleia Explosiva.", "pausa": 0.16 },
+  { "id": "l15", "voz": "narrador", "texto": "Curta, comente e siga para os próximos fatos históricos.", "pausa": 0.16 },
+  { "id": "l16", "voz": "narrador", "texto": "Porque, acredite se quiser,", "pausa": 0 }
+ ]
+}
