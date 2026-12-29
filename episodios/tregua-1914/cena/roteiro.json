@@ -1,0 +1,23 @@
+{
+ "vozes": { "narrador": ["pm_alex", 1.14], "alemao": ["pm_santa", 1.1], "general": ["pm_santa", 1.2] },
+ "linhas": [
+  { "id": "l1", "voz": "narrador", "texto": "Soldados inimigos largaram as armas, e jogaram bola no meio da guerra!", "pausa": 0.14 },
+  { "id": "l2", "voz": "narrador", "texto": "Dezembro de 1914. Ingleses e alemães congelam nas trincheiras, frente a frente.", "fala": "Dezembro de mil novecentos e quatorze. Ingleses e alemães congelam nas trincheiras, frente a frente.", "pausa": 0.14 },
+  { "id": "l3", "voz": "narrador", "texto": "Na véspera de Natal, surgem luzes do lado inimigo. Seria um ataque?", "pausa": 0.16 },
+  { "id": "l4", "voz": "narrador", "texto": "Não. Eram árvores de Natal, com velas acesas!", "pausa": 0.14 },
+  { "id": "l5", "voz": "narrador", "texto": "Os alemães cantam Noite Feliz. E os ingleses respondem, cantando também.", "pausa": 0.14 },
+  { "id": "l6", "voz": "narrador", "texto": "Até que um alemão grita:", "pausa": 0.06 },
+  { "id": "l6", "voz": "alemao", "texto": "Amanhã, vocês não atiram, nós não atiramos!", "pausa": 0.16 },
+  { "id": "l7", "voz": "narrador", "texto": "De manhã, um deles se levanta e acena. Ninguém atira. E todo mundo sai das trincheiras!", "pausa": 0.14 },
+  { "id": "l8", "voz": "narrador", "texto": "Eles trocam cigarros, pudim, botões da farda, e até chapéus.", "pausa": 0.12 },
+  { "id": "l9", "voz": "narrador", "texto": "Teve inglês cortando cabelo de alemão!", "pausa": 0.16 },
+  { "id": "l10", "voz": "narrador", "texto": "E juntos, eles enterram os seus mortos.", "pausa": 0.2 },
+  { "id": "l11", "voz": "narrador", "texto": "Aí, surge uma bola. Os gols são chapéus no chão. Um tenente alemão contou o placar: três a dois para eles.", "pausa": 0.14 },
+  { "id": "l12", "voz": "narrador", "texto": "Quando os generais descobrem, ficam furiosos:", "pausa": 0.06 },
+  { "id": "l12", "voz": "general", "texto": "Proibido fazer amizade com o inimigo!", "pausa": 0.16 },
+  { "id": "l13", "voz": "narrador", "texto": "Num trecho, o fim foi até educado. Um capitão inglês deu três tiros para o alto, e ergueu um Feliz Natal.", "pausa": 0.1 },
+  { "id": "l14", "voz": "narrador", "texto": "O alemão respondeu: obrigado. Deu dois tiros para o alto, e a guerra recomeçou.", "pausa": 0.18 },
+  { "id": "l15", "voz": "narrador", "texto": "Curta, comente e siga para os próximos fatos históricos.", "pausa": 0.16 },
+  { "id": "l16", "voz": "narrador", "texto": "E nunca esqueça do Natal em que", "pausa": 0 }
+ ]
+}

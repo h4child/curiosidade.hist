@@ -41,6 +41,13 @@ Rodgger comparou os quatro primeiros vídeos (Petrov, Arkhipov, Apollo 13, Mince
 - Texto em placas: carregar a fonte antes de desenhar (ver `Placa` em `pecas/baleia.js`) e não jogar confete na frente.
 - Sangue nunca aparece: gordura rosa de desenho, em blocos arredondados.
 
+## Trégua de Natal 1914 -> próximo vídeo
+- Soldado atrás de sacos de areia some da câmera baixa. **Regra:** câmera acima de 0,8 m e degrau de tiro alto (`DEG` em `pecas/tregua.js`), para o rosto aparecer inteiro.
+- Arame, árvores e bandeiras cruzavam na frente dos rostos. **Regra:** cada plano desliga o que atrapalha (`semFio`, `semArv`, `some`).
+- Voo de câmera sobre chão vazio fica sem assunto. **Regra:** manter o horizonte no quadro e pôr uma ação no meio (uma explosão, por exemplo).
+- Conferir a época de cada objeto: o telefone vermelho de disco não serve antes dos anos 1930.
+- Música de época em domínio público pode ser cantada por um coro gerado (`coro()` em `episodios/tregua-1914/cena/som.py`).
+
 ---
 As lições abaixo são do formato antigo. As de legenda, bordas e render continuam úteis; as de painel e enquadramento fixo foram substituídas.
 
