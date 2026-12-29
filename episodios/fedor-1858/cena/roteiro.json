@@ -1,0 +1,23 @@
+{
+ "vozes": { "narrador": ["pm_alex", 1.14], "ministro": ["pm_santa", 1.1], "rainha": ["pf_dora", 1.12] },
+ "linhas": [
+  { "id": "l1", "voz": "narrador", "texto": "Os políticos fugiram das salas do Parlamento, por causa de um fedor!", "pausa": 0.14 },
+  { "id": "l2", "voz": "narrador", "texto": "Londres, 1858. O rio Tâmisa virou o esgoto de mais de dois milhões de pessoas.", "fala": "Londres, mil oitocentos e cinquenta e oito. O rio Tâmisa virou o esgoto de mais de dois milhões de pessoas.", "pausa": 0.14 },
+  { "id": "l3", "voz": "narrador", "texto": "Uma das culpadas? A privada com descarga! Era a novidade da moda, e tudo ia parar no rio.", "pausa": 0.14 },
+  { "id": "l4", "voz": "narrador", "texto": "Aí veio um calorão, e o rio cozinhou.", "pausa": 0.14 },
+  { "id": "l5", "voz": "narrador", "texto": "A rainha Vitória tentou passear de barco.", "pausa": 0.05 },
+  { "id": "l5", "voz": "rainha", "texto": "Voltem! Voltem!", "pausa": 0.08 },
+  { "id": "l5", "voz": "narrador", "texto": "Durou poucos minutos.", "pausa": 0.14 },
+  { "id": "l6", "voz": "narrador", "texto": "No Parlamento, encharcaram as cortinas com cloro. Não adiantou.", "pausa": 0.12 },
+  { "id": "l7", "voz": "narrador", "texto": "Jogaram toneladas de cal na beira do rio. Também não!", "pausa": 0.14 },
+  { "id": "l8", "voz": "narrador", "texto": "O ministro Disraeli saiu correndo da sala, com um lenço no nariz.", "fala": "O ministro Disraéli saiu correndo da sala, com um lenço no nariz.", "pausa": 0.06 },
+  { "id": "l8", "voz": "ministro", "texto": "Tragam o dinheiro!", "pausa": 0.14 },
+  { "id": "l9", "voz": "narrador", "texto": "Pensaram até em mudar o governo de cidade. Mas aí, a lei do esgoto saiu em 18 dias!", "fala": "Pensaram até em mudar o governo de cidade. Mas aí, a lei do esgoto saiu em dezoito dias!", "pausa": 0.16 },
+  { "id": "l10", "voz": "narrador", "texto": "O engenheiro Bazalgette cavou uma cidade secreta de túneis, com 318 milhões de tijolos.", "fala": "O engenheiro Bázalguét cavou uma cidade secreta de túneis, com trezentos e dezoito milhões de tijolos.", "pausa": 0.16 },
+  { "id": "l11", "voz": "narrador", "texto": "E o melhor: eles achavam que o cheiro causava a cólera. Errado! Era a água suja.", "pausa": 0.12 },
+  { "id": "l12", "voz": "narrador", "texto": "Ou seja: tentando acabar com o fedor, salvaram milhares de vidas, sem querer!", "pausa": 0.16 },
+  { "id": "l13", "voz": "narrador", "texto": "E os túneis funcionam até hoje, embaixo de Londres.", "pausa": 0.16 },
+  { "id": "l14", "voz": "narrador", "texto": "Curta, comente e siga para os próximos fatos históricos.", "pausa": 0.16 },
+  { "id": "l15", "voz": "narrador", "texto": "E tudo isso, só porque um dia,", "pausa": 0 }
+ ]
+}
