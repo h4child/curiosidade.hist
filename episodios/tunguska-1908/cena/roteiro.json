@@ -1,0 +1,24 @@
+{
+ "vozes": { "narrador": ["pm_alex", 1.16], "semenov": ["pm_santa", 1.12], "kulik": ["pm_santa", 1.0] },
+ "linhas": [
+  { "id": "l1", "voz": "narrador", "texto": "Uma explosão derrubou oitenta milhões de árvores, e não deixou nenhum buraco!", "pausa": 0.16 },
+  { "id": "l2", "voz": "narrador", "texto": "Sibéria, Rússia, 1908. Sete da manhã. Um homem descansa na varanda, quando o céu se abre em fogo.", "fala": "Sibéria, Rússia, mil novecentos e oito. Sete da manhã. Um homem descansa na varanda, quando o céu se abre em fogo.", "pausa": 0.12 },
+  { "id": "l3", "voz": "narrador", "texto": "O calor é tanto que ele grita:", "pausa": 0.05 },
+  { "id": "l3", "voz": "semenov", "texto": "Minha camisa está pegando fogo!", "pausa": 0.14 },
+  { "id": "l4", "voz": "narrador", "texto": "Aí vem o estrondo, e ele voa seis metros!", "pausa": 0.16 },
+  { "id": "l5", "voz": "narrador", "texto": "Detalhe: ele estava a 65 quilômetros da explosão.", "fala": "Detalhe: ele estava a sessenta e cinco quilômetros da explosão.", "pausa": 0.16 },
+  { "id": "l6", "voz": "narrador", "texto": "A floresta inteira deita no chão. Uma área maior que a cidade de São Paulo!", "pausa": 0.16 },
+  { "id": "l7", "voz": "narrador", "texto": "E a noite não escurece. Dá para ler jornal à meia-noite. Em Londres, jogam críquete de madrugada!", "pausa": 0.16 },
+  { "id": "l8", "voz": "narrador", "texto": "E quem foi investigar? Ninguém! Os cientistas só chegaram lá 19 anos depois.", "fala": "E quem foi investigar? Ninguém! Os cientistas só chegaram lá dezenove anos depois.", "pausa": 0.14 },
+  { "id": "l9", "voz": "narrador", "texto": "Leonid Kulik atravessa a Sibéria, de trenó e rena, atrás de um meteorito gigante.", "fala": "Leoníd Kúlik atravessa a Sibéria, de trenó e rena, atrás de um meteorito gigante.", "pausa": 0.14 },
+  { "id": "l10", "voz": "narrador", "texto": "Mas, no centro da explosão:", "pausa": 0.05 },
+  { "id": "l10", "voz": "kulik", "texto": "Cadê a cratera?", "pausa": 0.12 },
+  { "id": "l10", "voz": "narrador", "texto": "Nada! E as árvores do meio continuam em pé, peladas, feito postes.", "pausa": 0.16 },
+  { "id": "l11", "voz": "narrador", "texto": "Ele acha um buraco suspeito, drena a água toda, e encontra: um toco de árvore.", "pausa": 0.2 },
+  { "id": "l12", "voz": "narrador", "texto": "A explicação mais aceita: uma rocha espacial, de uns 50 metros, explodiu no ar, com a força de 185 bombas de Hiroshima.", "fala": "A explicação mais aceita: uma rocha espacial, de uns cinquenta metros, explodiu no ar, com a força de cento e oitenta e cinco bombas de Hiroshima.", "pausa": 0.14 },
+  { "id": "l13", "voz": "narrador", "texto": "O sopro veio de cima. Por isso o centro ficou em pé, e o resto caiu para fora.", "pausa": 0.16 },
+  { "id": "l14", "voz": "narrador", "texto": "Se caísse quatro horas e meia depois, o alvo seria São Petersburgo!", "pausa": 0.16 },
+  { "id": "l15", "voz": "narrador", "texto": "Curta, comente e siga para os próximos fatos históricos.", "pausa": 0.16 },
+  { "id": "l16", "voz": "narrador", "texto": "Porque, numa manhã tranquila,", "pausa": 0 }
+ ]
+}
