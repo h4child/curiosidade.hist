@@ -5,3 +5,5 @@ Os oito episódios (o sexto é `danca-1518`, a Praga da Dança; o sétimo é `wo
 O vídeo das emas foi feito antes da regra de pedir para curtir, comentar e seguir; só tem o pedido na legenda.
 
 `cherami-1918` (pombo Cher Ami e o Batalhão Perdido) também está pronto.
+
+`gato-1967` (Acoustic Kitty, o gato espião da CIA) também está pronto. Ainda não publicado no Instagram.
