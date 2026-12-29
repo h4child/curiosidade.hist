@@ -1,0 +1,23 @@
+{
+ "vozes": { "narrador": ["pm_alex", 1.14], "tesoureiro": ["pm_santa", 1.1] },
+ "linhas": [
+  { "id": "l1", "voz": "narrador", "texto": "Uma onda de melaço, a 56 por hora, engoliu um pedaço de Boston!", "fala": "Uma onda de melaço, a cinquenta e seis por hora, engoliu um pedaço de Bóston!", "pausa": 0.16 },
+  { "id": "l2", "voz": "narrador", "texto": "Parece piada. Mas aconteceu, em 1919.", "fala": "Parece piada. Mas aconteceu, em mil novecentos e dezenove.", "pausa": 0.16 },
+  { "id": "l3", "voz": "narrador", "texto": "Este tanque tem 15 metros de altura, e guarda quase 9 milhões de litros de melaço.", "fala": "Este tanque tem quinze metros de altura, e guarda quase nove milhões de litros de melaço.", "pausa": 0.14 },
+  { "id": "l4", "voz": "narrador", "texto": "Ele vira álcool, para bebida e munição.", "pausa": 0.14 },
+  { "id": "l5", "voz": "narrador", "texto": "Quem cuidou da obra? O tesoureiro da empresa! E ele pulou o teste com água.", "pausa": 0.12 },
+  { "id": "l6", "voz": "tesoureiro", "texto": "Vazando? Imagina!", "pausa": 0.14 },
+  { "id": "l7", "voz": "narrador", "texto": "O tanque vaza tanto, que as crianças enchem baldes de melaço.", "pausa": 0.14 },
+  { "id": "l8", "voz": "narrador", "texto": "A solução da empresa? Pintar o tanque de marrom, para ninguém ver!", "pausa": 0.18 },
+  { "id": "l9", "voz": "narrador", "texto": "Quinze de janeiro. O dia esquenta de repente. O tanque geme, e...", "pausa": 0.75 },
+  { "id": "l10", "voz": "narrador", "texto": "Ele se rasga! Uma onda de até oito metros desce a rua, mais rápida que qualquer pessoa.", "pausa": 0.14 },
+  { "id": "l11", "voz": "narrador", "texto": "Ela arranca casas do chão, entorta o trilho do trem elevado, e derruba o quartel dos bombeiros.", "pausa": 0.14 },
+  { "id": "l12", "voz": "narrador", "texto": "E, no frio, o melaço engrossa. Quem cai, fica preso.", "pausa": 0.2 },
+  { "id": "l13", "voz": "narrador", "texto": "Vinte e uma pessoas morreram. Cento e cinquenta ficaram feridas.", "pausa": 0.24 },
+  { "id": "l14", "voz": "narrador", "texto": "A empresa culpou uma bomba de anarquistas. A justiça não acreditou, e mandou pagar.", "pausa": 0.14 },
+  { "id": "l15", "voz": "narrador", "texto": "Para limpar, usaram água do mar. O porto ficou marrom até o verão.", "pausa": 0.14 },
+  { "id": "l16", "voz": "narrador", "texto": "E dizem que, nos dias quentes, o bairro cheirou a melaço por décadas.", "pausa": 0.16 },
+  { "id": "l17", "voz": "narrador", "texto": "Curta, comente e siga para os próximos fatos históricos.", "pausa": 0.16 },
+  { "id": "l18", "voz": "narrador", "texto": "Porque ninguém esquece", "pausa": 0 }
+ ]
+}
