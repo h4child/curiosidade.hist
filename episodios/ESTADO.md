@@ -3,3 +3,5 @@
 Os oito episódios (o sexto é `danca-1518`, a Praga da Dança; o sétimo é `wojtek-1944`, o urso soldado; o oitavo é `baleia-1970`, a baleia explosiva) têm vídeo final no estilo novo (`<pasta>/*_reels.mp4`), com cena em `cena/` e texto para postar em `instagram.md`.
 
 O vídeo das emas foi feito antes da regra de pedir para curtir, comentar e seguir; só tem o pedido na legenda.
+
+`cherami-1918` (pombo Cher Ami e o Batalhão Perdido) também está pronto.
