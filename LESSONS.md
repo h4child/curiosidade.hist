@@ -27,6 +27,13 @@ Rodgger comparou os quatro primeiros vídeos (Petrov, Arkhipov, Apollo 13, Mince
 - Antes de renderizar um vídeo inteiro, enviar um piloto de 8 a 12 s e esperar a aprovação do Rodgger.
 - Referência no formato novo: `modelo/`, `pecas/` e `ESTILO.md`.
 
+## Onoda 1974 -> próximo vídeo
+- Mãos dos bonecos: `a: [frente, PARA FORA, ALTURA]` a partir do ombro; `head: [frente, para fora, altura]` a partir do rosto. Trocar altura por lado esconde o papel atrás do corpo. **Regra:** conferir em quadro solto todo plano em que alguém segura algo; mão na boca é `head: [1.08, .12, -.7]`.
+- Clarão de tiro (`impact`) perto da câmera cobre o rosto: usar intensidade perto de .26.
+- Plano de despedida com câmera quase parada ficou abaixo da meta de movimento. **Regra:** quando o personagem fica no lugar, a câmera precisa dar meia volta nele.
+- Tema com mortes reais: uma cena curta de luto, sem piada, logo depois do trecho engraçado.
+- Peças novas em `pecas/onoda.js`: selva, macaco, panfletos caindo, avião, espada, livraria, palácio, panda e homem das neves (feitos a partir do urso).
+
 ## Baleia explosiva 1970 -> próximo vídeo
 - `A.armsUp(1)` deixa os braços abaixados (1 é o fim do gesto) e `A.armsUp(.5)` esconde as mãos atrás da cabeça. **Regra:** para comemorar, usar o gesto `alto(t)` do `film.js` da baleia.
 - Asfalto e mar piscavam ou sumiam sobre o chão. **Regra:** chão grande com `PlaneGeometry(14000, 14000, 140, 140)`; mar subindo um pouco com a distância.

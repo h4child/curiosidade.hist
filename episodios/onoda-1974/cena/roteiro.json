@@ -1,0 +1,27 @@
+{
+ "vozes": { "narrador": ["pm_alex", 1.2], "onoda": ["pm_santa", 1.14], "major": ["pm_santa", 1.02] },
+ "linhas": [
+  { "id": "l1", "voz": "narrador", "texto": "Este soldado lutou vinte e oito anos numa guerra que já tinha acabado!", "pausa": 0.12 },
+  { "id": "l2", "voz": "narrador", "texto": "E não adiantava avisar.", "pausa": 0.18 },
+  { "id": "l3", "voz": "narrador", "texto": "Filipinas, Segunda Guerra. O tenente japonês Hiroo Onoda recebe uma ordem:", "fala": "Filipinas, Segunda Guerra. O tenente japonês Hirô Onôda recebe uma ordem:", "pausa": 0.06 },
+  { "id": "l3", "voz": "major", "texto": "Pode levar três anos, pode levar cinco, mas nós voltaremos para te buscar!", "pausa": 0.14 },
+  { "id": "l4", "voz": "narrador", "texto": "Em 1945, o Japão se rende. Mas Onoda está escondido na selva, com três companheiros.", "fala": "Em mil novecentos e quarenta e cinco, o Japão se rende. Mas Onôda está escondido na selva, com três companheiros.", "pausa": 0.14 },
+  { "id": "l5", "voz": "narrador", "texto": "Aviões jogam panfletos: a guerra acabou!", "pausa": 0.06 },
+  { "id": "l5", "voz": "onoda", "texto": "É truque do inimigo!", "pausa": 0.14 },
+  { "id": "l6", "voz": "narrador", "texto": "Jogam até cartas e fotos da família dele.", "pausa": 0.06 },
+  { "id": "l6", "voz": "onoda", "texto": "Tudo falso!", "pausa": 0.16 },
+  { "id": "l7", "voz": "narrador", "texto": "E os anos passam. Ele vive de banana, coco, e do arroz que rouba das aldeias.", "pausa": 0.16 },
+  { "id": "l8", "voz": "narrador", "texto": "Só que as vítimas eram de verdade: cerca de trinta moradores da ilha foram mortos.", "pausa": 0.2 },
+  { "id": "l9", "voz": "narrador", "texto": "Um companheiro se entrega. Os outros dois morrem. Onoda fica sozinho.", "fala": "Um companheiro se entrega. Os outros dois morrem. Onôda fica sozinho.", "pausa": 0.16 },
+  { "id": "l10", "voz": "narrador", "texto": "Até que, em 1974, chega um jovem aventureiro, procurando três coisas: Onoda, um panda, e o abominável homem das neves!", "fala": "Até que, em mil novecentos e setenta e quatro, chega um jovem aventureiro, procurando três coisas: Onôda, um panda, e o abominável homem das neves!", "pausa": 0.14 },
+  { "id": "l11", "voz": "narrador", "texto": "Ele acha Onoda em quatro dias. Mas o soldado responde:", "fala": "Ele acha Onôda em quatro dias. Mas o soldado responde:", "pausa": 0.06 },
+  { "id": "l11", "voz": "onoda", "texto": "Só paro se o meu comandante mandar!", "pausa": 0.14 },
+  { "id": "l12", "voz": "narrador", "texto": "Então foram buscar o comandante. Que agora vendia livros!", "pausa": 0.14 },
+  { "id": "l13", "voz": "narrador", "texto": "O velho major volta à ilha, e lê a ordem:", "pausa": 0.06 },
+  { "id": "l13", "voz": "major", "texto": "Missão encerrada!", "pausa": 0.18 },
+  { "id": "l14", "voz": "narrador", "texto": "Onoda chora. E entrega a espada, granadas, quinhentas balas, e um fuzil que ainda funcionava.", "fala": "Onôda chora. E entrega a espada, granadas, quinhentas balas, e um fuzil que ainda funcionava.", "pausa": 0.14 },
+  { "id": "l15", "voz": "narrador", "texto": "O presidente das Filipinas deu a ele o perdão.", "pausa": 0.16 },
+  { "id": "l16", "voz": "narrador", "texto": "Curta, comente e siga para os próximos fatos históricos.", "pausa": 0.16 },
+  { "id": "l17", "voz": "narrador", "texto": "Porque, até ouvir aquela ordem,", "pausa": 0 }
+ ]
+}
