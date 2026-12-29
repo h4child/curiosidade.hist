@@ -1,0 +1,23 @@
+{
+ "vozes": { "narrador": ["pm_alex", 1.14], "cutlar": ["pm_santa", 1.2], "almirante": ["pm_santa", 1.04], "turista": ["pf_dora", 1.12] },
+ "linhas": [
+  { "id": "l1", "voz": "narrador", "texto": "Estados Unidos e Reino Unido quase entraram em guerra por causa de um porco!", "pausa": 0.12 },
+  { "id": "l2", "voz": "narrador", "texto": "E o porco foi a única vítima.", "pausa": 0.18 },
+  { "id": "l3", "voz": "narrador", "texto": "1859. Na ilha de San Juan, entre os Estados Unidos e o Canadá, os dois países juram: a ilha é nossa!", "fala": "Mil oitocentos e cinquenta e nove. Na ilha de San Ruã, entre os Estados Unidos e o Canadá, os dois países juram: a ilha é nossa!", "pausa": 0.16 },
+  { "id": "l4", "voz": "narrador", "texto": "Até que o americano Lyman Cutlar acha um porco na horta, comendo as batatas dele.", "fala": "Até que o americano Láiman Cátlar acha um porco na horta, comendo as batatas dele.", "pausa": 0.08 },
+  { "id": "l5", "voz": "cutlar", "texto": "De novo?!", "pausa": 0.1 },
+  { "id": "l6", "voz": "narrador", "texto": "Ele perde a paciência, e atira.", "pausa": 0.75 },
+  { "id": "l7", "voz": "narrador", "texto": "Só que o porco era de uma empresa britânica.", "pausa": 0.12 },
+  { "id": "l8", "voz": "narrador", "texto": "Cutlar oferece pagar. Os britânicos exigem cem dólares, mais de seis vezes o valor do bicho, e ameaçam prendê-lo!", "fala": "Cátlar oferece pagar. Os britânicos exigem cem dólares, mais de seis vezes o valor do bicho, e ameaçam prendê-lo!", "pausa": 0.16 },
+  { "id": "l9", "voz": "narrador", "texto": "Os Estados Unidos mandam soldados. O Reino Unido manda navios de guerra!", "pausa": 0.14 },
+  { "id": "l10", "voz": "narrador", "texto": "Em um mês, são 461 americanos com catorze canhões, contra cinco navios e mais de dois mil britânicos.", "fala": "Em um mês, são quatrocentos e sessenta e um americanos com catorze canhões, contra cinco navios e mais de dois mil britânicos.", "pausa": 0.16 },
+  { "id": "l11", "voz": "narrador", "texto": "Mas o almirante Baynes se recusa a atacar:", "fala": "Mas o almirante Beins se recusa a atacar:", "pausa": 0.06 },
+  { "id": "l12", "voz": "almirante", "texto": "Não vou pôr duas grandes nações em guerra por uma briga de porco!", "pausa": 0.18 },
+  { "id": "l13", "voz": "narrador", "texto": "E a guerra vira passeio. Turistas chegam de barco para assistir, e os oficiais inimigos bebem uísque juntos!", "pausa": 0.16 },
+  { "id": "l14", "voz": "narrador", "texto": "Os dois exércitos dividem a ilha por doze anos, até chamarem um juiz: o imperador da Alemanha!", "pausa": 0.14 },
+  { "id": "l15", "voz": "narrador", "texto": "Em 1872, ele decide: a ilha é dos Estados Unidos.", "fala": "Em mil oitocentos e setenta e dois, ele decide: a ilha é dos Estados Unidos.", "pausa": 0.16 },
+  { "id": "l16", "voz": "narrador", "texto": "Nenhum soldado morreu em combate. Só o porco.", "pausa": 0.18 },
+  { "id": "l17", "voz": "narrador", "texto": "Curta, comente e siga para os próximos fatos históricos.", "pausa": 0.16 },
+  { "id": "l18", "voz": "narrador", "texto": "E foi assim que", "pausa": 0 }
+ ]
+}
