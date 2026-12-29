@@ -1,0 +1,22 @@
+{
+ "vozes": { "narrador": ["pm_alex", 1.14], "ehman": ["pm_santa", 1.0] },
+ "linhas": [
+  { "id": "l1", "voz": "narrador", "texto": "Um sinal veio do espaço, e não tinha ninguém para atender!", "pausa": 0.2 },
+  { "id": "l2", "voz": "narrador", "texto": "Ohio, Estados Unidos, 1977. Este radiotelescópio, comprido como um campo de futebol, procura extraterrestres.", "fala": "Orráio, Estados Unidos, mil novecentos e setenta e sete. Este rádio telescópio, comprido como um campo de futebol, procura extraterrestres.", "pausa": 0.16 },
+  { "id": "l3", "voz": "narrador", "texto": "Numa noite de agosto, ele trabalha sozinho. E, de repente...", "pausa": 0.55 },
+  { "id": "l4", "voz": "narrador", "texto": "Um sinal trinta vezes mais forte que o ruído do espaço!", "pausa": 0.16 },
+  { "id": "l5", "voz": "narrador", "texto": "A Terra gira, o telescópio gira junto, e a escuta só dura 72 segundos. Depois, silêncio.", "fala": "A Terra gira, o telescópio gira junto, e a escuta só dura setenta e dois segundos. Depois, silêncio.", "pausa": 0.3 },
+  { "id": "l6", "voz": "narrador", "texto": "Dias depois, a papelada chega na casa do astrônomo Jerry Ehman.", "fala": "Dias depois, a papelada chega na casa do astrônomo Djérri Êman.", "pausa": 0.14 },
+  { "id": "l7", "voz": "narrador", "texto": "No meio de milhares de números, ele vê: 6EQUJ5.", "fala": "No meio de milhares de números, ele vê: seis, É, Quê, U, Jóta, cinco.", "pausa": 0.14 },
+  { "id": "l8", "voz": "narrador", "texto": "Não é um código secreto. É a força do sinal, subindo e descendo.", "pausa": 0.14 },
+  { "id": "l9", "voz": "narrador", "texto": "Ele pega a caneta vermelha e escreve:", "pausa": 0.06 },
+  { "id": "l9", "voz": "ehman", "texto": "Uau!", "pausa": 0.2 },
+  { "id": "l10", "voz": "narrador", "texto": "E procuram de novo. Uma, dez, cinquenta vezes. Nada!", "pausa": 0.16 },
+  { "id": "l11", "voz": "narrador", "texto": "Satélite? Avião? Cometa? Nenhuma explicação colou.", "pausa": 0.14 },
+  { "id": "l12", "voz": "narrador", "texto": "Hoje, uma aposta é uma nuvem gelada de hidrogênio. Mas ninguém provou.", "pausa": 0.16 },
+  { "id": "l13", "voz": "narrador", "texto": "Em 2012, a humanidade respondeu: com dez mil tuítes!", "fala": "Em dois mil e doze, a humanidade respondeu: com dez mil tuítes!", "pausa": 0.16 },
+  { "id": "l14", "voz": "narrador", "texto": "E o telescópio? Foi demolido, para aumentar um campo de golfe.", "pausa": 0.18 },
+  { "id": "l15", "voz": "narrador", "texto": "Curta, comente e siga para os próximos fatos históricos.", "pausa": 0.16 },
+  { "id": "l16", "voz": "narrador", "texto": "Porque, até hoje, a única certeza é que", "pausa": 0 }
+ ]
+}
