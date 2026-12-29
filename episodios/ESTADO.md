@@ -7,3 +7,5 @@ O vídeo das emas foi feito antes da regra de pedir para curtir, comentar e segu
 `cherami-1918` (pombo Cher Ami e o Batalhão Perdido) também está pronto.
 
 `gato-1967` (Acoustic Kitty, o gato espião da CIA) também está pronto. Ainda não publicado no Instagram.
+
+`tregua-1914` (a Trégua de Natal de 1914) também está pronto. Peças: `pecas/tregua.js`. Não publicado no Instagram.
