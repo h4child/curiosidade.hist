@@ -1,0 +1,22 @@
+{
+ "vozes": { "narrador": ["pm_alex", 1.15], "major": ["pm_santa", 1.12], "soldado": ["pm_santa", 1.2] },
+ "linhas": [
+  { "id": "l1", "voz": "narrador", "texto": "Este pombo levou um tiro, e mesmo assim entregou a mensagem!", "pausa": 0.14 },
+  { "id": "l2", "voz": "narrador", "texto": "França, 1918. Mais de quinhentos americanos estão cercados numa floresta, sem comida e sem água.", "fala": "França, mil novecentos e dezoito. Mais de quinhentos americanos estão cercados numa floresta, sem comida e sem água.", "pausa": 0.14 },
+  { "id": "l3", "voz": "narrador", "texto": "E aí piora: a própria artilharia começa a bombardear eles, por engano!", "pausa": 0.1 },
+  { "id": "l3", "voz": "soldado", "texto": "Ei! Somos nós!", "pausa": 0.16 },
+  { "id": "l4", "voz": "narrador", "texto": "O jeito é mandar um pombo. O nome dele: Cher Ami, querido amigo, em francês.", "fala": "O jeito é mandar um pombo. O nome dele: Chér Amí, querido amigo, em francês.", "pausa": 0.14 },
+  { "id": "l5", "voz": "narrador", "texto": "Na perna, vai um tubinho com o bilhete:", "pausa": 0.08 },
+  { "id": "l5", "voz": "major", "texto": "Nossa artilharia está atirando em nós. Pelo amor de Deus, parem!", "pausa": 0.18 },
+  { "id": "l6", "voz": "narrador", "texto": "Só que o pombo voa até a primeira árvore, e para.", "pausa": 0.08 },
+  { "id": "l6", "voz": "soldado", "texto": "Voa, criatura!", "pausa": 0.14 },
+  { "id": "l7", "voz": "narrador", "texto": "Contam que um soldado subiu lá, e sacudiu o galho!", "pausa": 0.14 },
+  { "id": "l8", "voz": "narrador", "texto": "Ele decola no meio das balas. Leva um tiro no peito, quase perde a perna, e continua voando.", "pausa": 0.14 },
+  { "id": "l9", "voz": "narrador", "texto": "Chega ao pombal com o tubinho pendurado. E os canhões, finalmente, param.", "pausa": 0.16 },
+  { "id": "l10", "voz": "narrador", "texto": "Dias depois, chega o resgate: cento e noventa e quatro homens saem andando.", "pausa": 0.14 },
+  { "id": "l11", "voz": "narrador", "texto": "E o pombo? Ganhou medalha de guerra, e uma perninha de madeira.", "pausa": 0.16 },
+  { "id": "l12", "voz": "narrador", "texto": "Detalhe: o exército nunca conseguiu provar que o pombo daquele bilhete era ele.", "pausa": 0.16 },
+  { "id": "l13", "voz": "narrador", "texto": "Curta, comente e siga para os próximos fatos históricos.", "pausa": 0.16 },
+  { "id": "l14", "voz": "narrador", "texto": "Hoje ele está num museu, e a placa bem que podia dizer:", "pausa": 0 }
+ ]
+}
