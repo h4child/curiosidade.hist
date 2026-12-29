@@ -3,7 +3,7 @@
 # Uso: bash ambiente/render.sh nome rascunho|final [versao]     (mude a versão, por exemplo v2, para refazer depois de alterar a cena)
 set -e
 export EP=${1:?nome} CHROME_PATH=${CHROME_PATH:-/tmp/chrome-ns.sh}; Q=${2:-rascunho}; WS=${SV_WS:-/work/sv}; cd "$WS"
-case $Q in rascunho) export QS='s=.6667&mb=1';; final) export QS='s=.6667&mb=3&mbmax=4&sh=.6';; *) echo "use rascunho ou final"; exit 1;; esac
+case $Q in rascunho) export QS="${QS:-s=.6667&mb=1}";; final) export QS='s=.6667&mb=3&mbmax=4&sh=.6';; *) echo "use rascunho ou final"; exit 1;; esac
 NOME=$EP-$Q${3:+-$3}; export OUT=out/$NOME; mkdir -p "$OUT"
 export DUR=$(python3 -c "import json; print(json.load(open('episodes/$EP/timeline.json'))['film_dur'])")
 N=$(python3 -c "import math; print(math.ceil(round($DUR/1.2, 4)))")

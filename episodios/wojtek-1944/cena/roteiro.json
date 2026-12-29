@@ -1,0 +1,20 @@
+{
+ "vozes": { "narrador": ["pm_alex", 1.14], "oficial": ["pm_santa", 1.1], "mulher": ["pf_dora", 1.1] },
+ "linhas": [
+  { "id": "l1", "voz": "narrador", "texto": "Um urso carregou munição no meio da Segunda Guerra!", "pausa": 0.12 },
+  { "id": "l2", "voz": "narrador", "texto": "E virou até soldado, segundo contam, com patente e número.", "pausa": 0.1 },
+  { "id": "l2", "voz": "oficial", "texto": "Soldado Wojtek, sentido!", "fala": "Soldado Vóitec, sentido!", "pausa": 0.2 },
+  { "id": "l3", "voz": "narrador", "texto": "Irã, 1942. Soldados poloneses adotam um filhote órfão, e dão leite numa garrafa de vodca.", "fala": "Irã, mil novecentos e quarenta e dois. Soldados poloneses adotam um filhote órfão, e dão leite numa garrafa de vódca.", "pausa": 0.14 },
+  { "id": "l4", "voz": "narrador", "texto": "O urso cresce achando que é gente. Luta com os soldados, bate continência, e adora cerveja.", "pausa": 0.14 },
+  { "id": "l5", "voz": "narrador", "texto": "Ele até aprende a ligar o chuveiro sozinho, e acaba com a água do quartel.", "pausa": 0.16 },
+  { "id": "l6", "voz": "narrador", "texto": "Em 1944, a tropa embarca para a Itália. Mas no porto:", "fala": "Em mil novecentos e quarenta e quatro, a tropa embarca para a Itália. Mas no porto:", "pausa": 0.08 },
+  { "id": "l6", "voz": "oficial", "texto": "Animal não entra no navio!", "pausa": 0.18 },
+  { "id": "l7", "voz": "narrador", "texto": "A solução? Contam que alistaram o urso: patente, número e caderneta de soldado.", "pausa": 0.16 },
+  { "id": "l8", "voz": "narrador", "texto": "Na batalha de Monte Cassino, ele vê os amigos levando caixas pesadas, e resolve ajudar.", "fala": "Na batalha de Monte Cassíno, ele vê os amigos levando caixas pesadas, e resolve ajudar.", "pausa": 0.14 },
+  { "id": "l9", "voz": "narrador", "texto": "Segundo os veteranos, ele andava em pé, no meio das bombas, e nunca derrubou uma caixa.", "pausa": 0.16 },
+  { "id": "l10", "voz": "narrador", "texto": "Foi promovido a cabo! E virou o símbolo oficial da companhia.", "pausa": 0.16 },
+  { "id": "l11", "voz": "narrador", "texto": "Depois da guerra, foi morar no zoológico de Edimburgo. E ainda reagia, quando ouvia alguém falar polonês.", "pausa": 0.18 },
+  { "id": "l12", "voz": "narrador", "texto": "Curta, comente e siga para os próximos fatos históricos.", "pausa": 0.16 },
+  { "id": "l13", "voz": "narrador", "texto": "Porque nem todo mundo acredita quando eu conto que", "pausa": 0 }
+ ]
+}

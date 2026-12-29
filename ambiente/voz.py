@@ -1,6 +1,7 @@
 """Narração com várias vozes (Kokoro, sem internet) e linha do tempo das legendas.
 Uso: python3 voz.py episodio/roteiro.json     (rodar na raiz do ambiente, onde fica voices/)
 Escreve ao lado do roteiro: vo.wav (24 kHz) e timeline.json. A voz define o tempo de todos os planos.
+"fala" (opcional) troca só o que a voz lê, para acertar a pronúncia de nomes; a legenda continua com "texto".
 O tempo de cada palavra é estimado pelo tamanho dela, porque o Kokoro só informa a duração da frase."""
 import json, sys, wave
 from pathlib import Path
@@ -14,7 +15,7 @@ k = Kokoro("voices/kokoro-v1.0.onnx", "voices/voices-v1.0.bin")
 t, som, linhas, palavras = .05, [np.zeros(int(.05 * SR), np.float32)], {}, []
 for ln in rot["linhas"]:
     voz, vel = rot["vozes"][ln["voz"]]
-    a, sr = k.create(ln["texto"], voice=voz, speed=ln.get("velocidade", vel), lang="pt-br")
+    a, sr = k.create(ln.get("fala", ln["texto"]), voice=voz, speed=ln.get("velocidade", vel), lang="pt-br")
     assert sr == SR
     e = np.where(np.abs(a) > .012)[0]                       # corta o silêncio das pontas
     a = a[max(0, e[0] - 240):e[-1] + 1200]

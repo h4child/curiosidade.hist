@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import * as M from '../kit/mat.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 export const BED = 1.02, SEAT = [.18, .95, .36];
-export async function build(ctx) {
+export async function build(ctx, { numero = '1932' } = {}) {
   const group = new THREE.Group(), body = new THREE.Group(); ctx.scene.add(group); group.add(body);
   const pnt = M.paint('#5f7040', { rough: .4 }), pntD = M.paint('#46552f', { rough: .45 }), blk = M.paint('#24242a', { rough: .45 }), chrome = M.steel(.22), wood = M.timber('#a8713f', { tile: .9 }), lea = M.paint('#6b3d22', { rough: .5 }), tyre = M.matte('#26252a', .92), ink = new THREE.MeshBasicMaterial({ color: '#1d1722', side: THREE.BackSide });
   ink.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = position + normalize(normal) * .014;'); };
@@ -26,7 +26,7 @@ export async function build(ctx) {
   add(M.G.boxUV(M.G.rbox(2.55, .1, 1.72, .02).translate(-1.55, BED - .05, 0)), wood); for (const s of [-1, 1]) for (const y of [.13, .32]) add(M.G.boxUV(M.G.rbox(2.55, .13, .04, .012).translate(-1.55, BED + y, s * .85)), wood); for (const x of [-2.8, -.32]) for (const y of [.13, .32]) add(M.G.boxUV(M.G.rbox(.04, .13, 1.66, .012).translate(x, BED + y, 0)), wood);
   for (const x of [-2.78, -1.95, -1.15, -.34]) for (const s of [-1, 1]) add(M.G.rbox(.06, .5, .05, .012).translate(x, BED + .2, s * .885), pntD);
   // white star-less army number on the door
-  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 96; { const c = cv.getContext('2d'); c.font = '800 74px CapFont, Montserrat, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#f3ecd6'; c.fillText('1932', 128, 50); } const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 96; { const c = cv.getContext('2d'); c.font = '800 74px CapFont, Montserrat, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#f3ecd6'; c.fillText(numero, 128, 50); } const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
   { const m = new THREE.Mesh(new THREE.PlaneGeometry(.6, .22), new THREE.MeshStandardMaterial({ map: tx, transparent: true, alphaTest: .4, roughness: .6 })); m.position.set(.18, 1.0, .63); body.add(m); }
   // wheels
   const wheels = [], R = .47; for (const x of [1.52, -1.5]) for (const s of [-1, 1]) { const w = new THREE.Group(); w.position.set(x, R, s * .8); group.add(w); wheels.push(w); add(new THREE.TorusGeometry(R - .085, .085, 14, 36), tyre, true, w); add(new THREE.TorusGeometry(R - .17, .022, 8, 32), pnt, false, w); add(new THREE.CylinderGeometry(.09, .09, .16, 18).rotateX(Math.PI / 2), pnt, true, w); for (let i = 0; i < 12; i++) add(M.G.rbox(.3, .035, .035, .01).translate(.2, 0, 0).rotateZ(i / 12 * 6.283), pnt, false, w);
