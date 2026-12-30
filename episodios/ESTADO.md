@@ -13,3 +13,5 @@ O vídeo das emas foi feito antes da regra de pedir para curtir, comentar e segu
 `porco-1859` (a Guerra do Porco, ilha San Juan) também está pronto. Peças: `pecas/porco.js`. Não publicado no Instagram.
 
 `wow-1977` (o Sinal Wow!, Ohio) também está pronto. Peças: `pecas/wow.js`. Não publicado no Instagram.
+
+`tunguska-1908` (a explosão de Tunguska, Sibéria) também está pronto. Peças: `pecas/tunguska.js`. Não publicado no Instagram.
