@@ -14,6 +14,6 @@ O vídeo das emas foi feito antes da regra de pedir para curtir, comentar e segu
 
 `wow-1977` (o Sinal Wow!, Ohio) também está pronto. Peças: `pecas/wow.js`. Não publicado no Instagram.
 
-`tunguska-1908` (a explosão de Tunguska, Sibéria) também está pronto. Peças: `pecas/tunguska.js`. Não publicado no Instagram.
+`tunguska-1908` (a explosão de Tunguska, Sibéria) também está pronto. Peças: `pecas/tunguska.js`. Publicado no Instagram em 2027-01-01 (ver PUBLICADOS.md).
 
 `onoda-1974` (Hiroo Onoda, o soldado que só se rendeu em 1974) também está pronto no estilo novo. Publicado no Instagram em 2026-12-31 (ver PUBLICADOS.md).
